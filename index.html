@@ -2096,15 +2096,15 @@ body { background: var(--bg); }
 .qt-map { position: fixed; inset: 80px 16px auto; z-index: 39; max-height: calc(100dvh - 96px); overflow: auto; background: var(--pop); border: 1px solid var(--border); border-radius: 24px; box-shadow: var(--float); }
 .qt-map[hidden], .qt-dim[hidden] { display: none; }
 .qt-dim { position: fixed; inset: 0; z-index: 38; background: rgba(0,0,0,.32); }
-.qt-cols { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 8px 12px; padding: 24px 16px; }
+.qt-cols { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 8px 12px; padding: 24px 16px 16px; }
 .qt-col h2 { padding: 0 14px 10px; font: 600 14px/20px var(--sans); color: var(--text-muted); }
 .qt-row { display: block; width: 100%; padding: 10px 14px; border-radius: 14px; border: 0; background: none; text-align: left; font: 600 15px/20px var(--sans); color: var(--text); white-space: normal; transition: background-color 120ms ease; }
 .qt-row span { display: block; margin-top: 2px; font: 400 13px/18px var(--sans); color: var(--text-muted); }
 .qt-row:hover, .qt-row.is-first { background: var(--field); }
 .qt-row[aria-current="true"] { background: var(--surface); }
-.qt-col[hidden], .qt-row[hidden] { display: none; }
+.qt-cols[hidden], .qt-col[hidden], .qt-row[hidden] { display: none; }
 .qt-map.is-filter .qt-cols { grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); }
-.qt-none { padding: 32px 30px; color: var(--text-dim); font: 15px/1.5 var(--sans); }
+.qt-none { padding: 17px 22px 15px; color: var(--text-dim); font: 15px/1.5 var(--sans); }
 
 /* --- work area --- */
 .app-main > .content { padding: 14px 16px 16px; }
@@ -2342,7 +2342,6 @@ body[data-tool="time"] .dg-row-main { display: grid; grid-template-columns: 200p
 @media (max-width: 350px) { #app-content .qt-acts { gap: 0; } #app-content .qt-acts .btn-primary { padding: 0 12px; } #app-content .qt-acts .btn-secondary { padding: 0 6px; } #app-content .qt-cap { padding-left: 6px; } }
 
 /* ===== Motion: every move answers an action, nothing loops ===== */
-@property --sweep { syntax: '<percentage>'; inherits: false; initial-value: 130%; }
 .copy-btn .check-icon { transform: none; } .copy-btn .check-icon * { stroke-dasharray: 1; stroke-dashoffset: 1; } .copy-btn.copied .check-icon * { stroke-dashoffset: 0; }
 .copy-btn .copy-icon, .copy-btn.copied .copy-icon { transform: none; overflow: visible; }
 .qt-ok { display: inline-flex; align-items: center; gap: 8px; font: 500 15px/24px var(--sans); } .qt-ok svg * { stroke-dasharray: 1; }
@@ -2404,11 +2403,9 @@ body[data-tool="time"] .dg-row-main { display: grid; grid-template-columns: 200p
   .is-fresh .qt-ok svg * { animation: qt-draw 200ms var(--soft); } .is-fresh .qt-ok svg path { animation-delay: 60ms; animation-fill-mode: backwards; }
   .is-fresh .out-block { animation: qt-rise 160ms var(--flow); }
   /* screens and results */
-  .is-sweep { -webkit-mask-image: linear-gradient(#000 calc(var(--sweep) - 24%), transparent var(--sweep)); mask-image: linear-gradient(#000 calc(var(--sweep) - 24%), transparent var(--sweep)); animation: qt-sweep 280ms var(--soft) both; }
   textarea::placeholder, input::placeholder { transition: opacity 200ms ease; } [data-lifting]::placeholder { opacity: 0; transition: none; }
   .qt-tip:not([hidden]) { animation: qt-tip 150ms var(--flow); }
   .tip-popup { transform: translateY(4px); transition: opacity 125ms var(--flow), transform 125ms var(--flow); } .tip-popup[data-placement="below"] { transform: translateY(-4px); } .tip-popup.show { transform: none; }
-  @keyframes qt-sweep { from { --sweep: 0%; } to { --sweep: 130%; } }
   @keyframes qt-rise { from { opacity: 0; transform: translateY(6px); } }
   @keyframes qt-tip { from { opacity: 0; transform: translateY(var(--from, -6px)); } }
   @keyframes qt-wipe { from { clip-path: inset(0 100% 0 0); } to { clip-path: inset(0 0 0 0); } }
@@ -2495,7 +2492,7 @@ label[for="ps-response"] { display: none !important; }
 
 /* --- search --- */
 .qt-find:focus-within kbd { display: none; }
-.qt-map.is-filter { left: auto; width: min(380px, calc(100vw - 16px)); padding: 0; } .qt-map.is-filter .qt-cols { grid-template-columns: 1fr; gap: 0; padding: 8px; } .qt-map.is-filter .qt-col h2 { display: none; } .qt-map.is-filter .qt-none { padding: 20px 22px; }
+.qt-map.is-filter { left: auto; width: min(380px, calc(100vw - 16px)); padding: 0; } .qt-map.is-filter .qt-cols { grid-template-columns: 1fr; gap: 0; padding: 8px; } .qt-map.is-filter .qt-col h2 { display: none; }
 
 @media (max-width: 720px) {
   .qt-map.is-filter { left: 8px; width: auto; bottom: auto; }
@@ -2838,7 +2835,7 @@ body[data-tool="values"] #app-content .qt-cap .qt-clear[data-action="DataGen.cle
             </nav>
             <!-- Display version, independent of the saved-state schema version. -->
             <div class="sidebar-footer">
-                <span class="sidebar-version">v5.0</span>
+                <span class="sidebar-version">v5.1</span>
                 <button type="button" class="sidebar-link" id="data-export" data-action="DataFile.exportData" data-tip="Сохранить все поля, настройки и свои QR-логотипы в файл">Экспорт</button>
                 <button type="button" class="sidebar-link" id="data-import" data-action="DataFile.importData" data-tip="Загрузить файл экспорта: поля и настройки заменятся, QR-логотипы добавятся к вашим">Импорт</button>
                 <input type="file" id="data-import-file" accept=".json,application/json" hidden>
@@ -16838,7 +16835,7 @@ const MENU = [
     if (!words.length) { if (found.firstChild) homes.forEach(({ b, col }) => col.append(b)); }
     else if (list.some((h, i) => found.children[i] !== h.b)) found.prepend(...list.map(h => h.b));
     $$('.qt-col', map).forEach(c => { c.hidden = !$$('.qt-row', c).some(b => !b.hidden); });
-    map.classList.toggle('is-filter', words.length > 0); $('.qt-none', map).hidden = !!first;
+    map.classList.toggle('is-filter', words.length > 0); $('.qt-cols', map).hidden = !first; $('.qt-none', map).hidden = !!first;
     if (words.length && first) first.classList.add('is-first');
   }
   function openMap(focus) { map.hidden = dim.hidden = false; head.classList.add('is-open'); head.classList.toggle('is-find', !!focus); filter(); if (focus) input.focus(); }
@@ -16977,7 +16974,7 @@ const MENU = [
 
   { const r = T('schema'), [a, b] = panels(r); live(r);
     const short = $('.buttons .btn-secondary:not([data-action$=".clear"])', r); short.textContent = 'Краткий пример'; short.classList.add('qt-clear'); short.qtFilled = () => !!$('#s-input').value.trim(); short.dataset.tip = 'Тот же JSON, но в списках по одному элементу';
-    cap(a, 'Пример JSON', null, short, clear('Schema.clear')); cap(b, 'Схема', null, options($$('.schema-options-row > :not(.options-label)', r)), A(b, 'Schema.copyOutput')); shelve(r, '.buttons', '.schema-options-row'); }
+    cap(a, 'Пример JSON', null, clear('Schema.clear'), short); cap(b, 'Схема', null, options($$('.schema-options-row > :not(.options-label)', r)), A(b, 'Schema.copyOutput')); shelve(r, '.buttons', '.schema-options-row'); }
   { const r = T('validate'), [a, b] = panels(r); live(r);
     // The ticks show how the text is written now, so they are read again each time the menu opens and after every change.
     const tick = (text, action) => { const t = button('', action, 'btn-check cb-wrap'); t.append($('#s-compact ~ svg').cloneNode(true), el('span', '', text)); t.setAttribute('aria-pressed', 'false'); return t; };
@@ -17009,14 +17006,14 @@ const MENU = [
   }
   { const r = T('b64'), [a, b, c, d] = panels(r); live(r);
     cap(a, '', null, clear('Base64.clear', () => !!($('#b64-text').value || $('#b64-encoded').value)), A(a, 'Base64.copyText')); cap(b, 'Base64', 'Сюда можно вставить и сертификат: PKCS#7 или DER', clear('Base64.clear', () => !!($('#b64-text').value || $('#b64-encoded').value)), options([$('#b64-urlsafe').closest('.btn-check')]), A(b, 'Base64.copyEncoded'));
-    const size = $('#b64-image-size'); cap(c, '', null, size, clear('Base64.clearImage', () => !$('#b64-preview').hidden || !!$('#b64-image-encoded').value)); cap(d, 'Base64', null, clear('Base64.clearImage', () => !$('#b64-preview').hidden || !!$('#b64-image-encoded').value), $('.b64-output-format', r), A(d, 'Base64.copyImageEncoded'));
+    const size = $('#b64-image-size'); cap(c, '', null, size, clear('Base64.clearImage', () => !$('#b64-preview').hidden || !!$('#b64-image-encoded').value)); cap(d, 'Base64', null, clear('Base64.clearImage', () => !$('#b64-preview').hidden || !!$('#b64-image-encoded').value), A(d, 'Base64.copyImageEncoded'), $('.b64-output-format', r));
     $('#b64-image-meta').before($('#b64-image-error')); shelve(r, '.buttons', '#b64-image-state', '#b64-image-format-title', '.tool-note', '.b64-image-actions > .btn-secondary[data-action="Base64.pickImage"]'); }
   { const r = T('diff'), ed = $('.diff-edit', r), [a, b] = panels(ed), swap = A(ed, 'Compare.swap'); swap.className = 'qt-icon'; swap.innerHTML = ICON.swap; swap.dataset.tip = 'Поменять местами'; swap.setAttribute('aria-label', 'Поменять местами');
     cap(a, 'Было', null, needs(swap, () => !!($('#cmp-a').value || $('#cmp-b').value))); cap(b, 'Стало', null, clear('Compare.clear'), options($$('.diff-options .btn-check', ed))); shelve(r, '.diff-options', '.diff-edit > .buttons', '[data-action="Compare.edit"]'); $('.diff-toolbar', r).prepend(el('span', 'qt-name', 'Отличия')); A(r, 'Compare.copyDiff'); }
   { const r = T('qr'), [a, b, c, d] = panels(r), copy = A(b, 'QR.copyImage'), png = A(b, 'QR.downloadPng'), vec = A(b, 'QR.downloadSvg'), cam = $('#qr-camera-btn');
     [[png, 'PNG'], [vec, 'SVG']].forEach(([x, n]) => { x.className = 'btn-secondary qr-export'; x.innerHTML = n; delete x.dataset.tip; });
     const save = more('Скачать', [png, vec]); save.classList.add('qr-save');
-    cap(a, '', () => $('#qr-hint').textContent.replace(/\s*Вмещается.*$/, '') || 'Код обновляется сразу', clear('QR.clear')); cap(b, 'Результат', null, save, copy); cap(c, '', null, clear('QR.clearDecode', () => !$('#qr-src-canvas').hidden), cam); cap(d, 'Результат', null, A(d, 'QR.copyDecoded')); $('.copy-btn', d).classList.add('qr-read');
+    cap(a, '', () => $('#qr-hint').textContent.replace(/\s*Вмещается.*$/, '') || 'Код обновляется сразу', clear('QR.clear')); cap(b, 'Результат', null, copy, save); cap(c, '', null, clear('QR.clearDecode', () => !$('#qr-src-canvas').hidden), cam); cap(d, 'Результат', null, A(d, 'QR.copyDecoded')); $('.copy-btn', d).classList.add('qr-read');
     const tech = el('div', 'qr-options'); tech.append($('#qr-ecc-wrap'), $('#qr-size-wrap'), $('#qr-margin-wrap')); $('.qr-decor-content', r).append($('.qr-options', r), tech);
    
     shelve(r, '#qr-hint', '#qr-meta', '#qr-payload-block', '#qr-result-meta', '.qr-caption-head .qr-counter', '.buttons', '.qr-drop-formats', '#qr-result-actions'); $('.qr-drop-sub', r).textContent = 'перетащите или выберите файл'; $('#qr-placeholder').innerHTML = '<svg viewBox="0 0 21 21" aria-hidden="true"><path d="M0 0h7v7H0zM1 1v5h5V1zM2 2h3v3H2zM14 0h7v7h-7zM15 1v5h5V1zM16 2h3v3h-3zM0 14h7v7H0zM1 15v5h5v-5zM2 16h3v3H2zM9 1h2v2H9zM11 4h2v3h-2zM9 9h3v2H9zM1 9h3v2H1zM14 9h2v3h-2zM18 10h3v2h-3zM9 14h2v3H9zM13 14h3v2h-3zM18 15h2v2h-2zM12 18h3v3h-3zM17 19h4v2h-4z" fill-rule="evenodd"/></svg>'; }
@@ -17034,8 +17031,8 @@ const MENU = [
     cap(c, 'Текст', null, clear('TextTools.clear', () => !!$('#tx-text-main textarea').value));
     cap(d, 'Что внутри', 'Символы и байты, а ещё то, чего не видно: неразрывные пробелы, символы нулевой ширины, кириллица вместо латиницы', wash); shelve(r, '.buttons', '.tool-toolbar'); }
   { const r = T('layout'), [a, b, c, d] = panels(r), whole = A(r, 'Layout.convertAll'); live(r); whole.textContent = 'Перевести всё'; whole.classList.add('qt-clear'); whole.qtFilled = () => !!$('#kb-layout-main textarea').value;
-    cap(a, '', null, clear('Layout.clear', () => !!$('#kb-layout-main textarea').value)); cap(b, 'Результат', 'Каждое слово исправляется отдельно. Если какое-то исправилось зря, щёлкните по нему', whole, $('#kb-copy'));
-    cap(c, '', null, clear('Layout.clear', () => !!$('#kb-translit-main textarea').value)); $('#kb-system-field').hidden = false; cap(d, 'Латиница', null, $('#kb-system-wrap'), $('#kb-latin-copy')); shelve(r, '.buttons', '.tool-note', '#kb-system-field'); }
+    cap(a, '', null, clear('Layout.clear', () => !!$('#kb-layout-main textarea').value)); cap(b, 'Результат', 'Каждое слово исправляется отдельно. Если какое-то исправилось зря, щёлкните по нему', $('#kb-copy'), whole);
+    cap(c, '', null, clear('Layout.clear', () => !!$('#kb-translit-main textarea').value)); $('#kb-system-field').hidden = false; cap(d, 'Латиница', null, $('#kb-latin-copy'), $('#kb-system-wrap')); shelve(r, '.buttons', '.tool-note', '#kb-system-field'); }
   { const r = T('regex'), [a, b] = panels(r), line = $('.rx-bar', r); live(r); line.classList.add('qt-expr');
     cap(a, '', null, clear('Regex.clear')); cap(b, 'Результат', null, $('#rx-copy'));
     $('#rx-help summary').firstChild.textContent = 'Шпаргалка '; line.append($('#rx-replace-field'), $('#rx-preset-wrap'), $('#rx-help'), options($$('.rx-flags .btn-check', r))); shelve(r, '.buttons', '.rx-flags', '.tool-note', '.rx-bar .options-label', '#rx-copy-pattern'); }
@@ -17602,7 +17599,7 @@ const MENU = [
     if (now === done[tab]) return; done[tab] = now;
     const out = document.getElementById(w.out), empty = !out.querySelector('.out-block, table');
     try { w.run(); } catch (err) { console.debug('No answer for this input yet', err); }
-    if (empty && out.querySelector('.out-block, table')) QtMotion.sweep(out);
+    if (empty && out.querySelector('.out-block, table')) QtMotion.appear(out);
   }, 220);
 })();
 // ===== One calm voice for problems =====
@@ -17752,19 +17749,16 @@ const MENU = [
   $$('.check-icon *').forEach(n => n.setAttribute('pathLength', '1'));
   const arrow = $('#dg-download svg'); arrow.innerHTML = '<path d="M5 21h14"/><g class="qt-arrow"><path d="M12 3v12M7 10l5 5 5-5"/></g>';
 
-  // An undo brings a list back together with the mark of a curtain already drawn: whoever put the mark, it goes when the curtain is through.
-  document.addEventListener('animationend', e => { if (e.animationName === 'qt-sweep') e.target.classList.remove('is-sweep'); }, true);
-  // A soft curtain runs down the new text: the result visibly arrives, also when it is the same as before.
-  function sweep(n) {
-    // A curtain that is still running takes the newer text with it, it does not start over.
-    if (!n || calm.matches || n.classList.contains('is-sweep')) return;
-    n.classList.add('is-sweep');
-    const over = e => { if (e.target !== n || (e.type === 'animationcancel' && n.getAnimations().some(a => a.animationName === 'qt-sweep'))) return; n.classList.remove('is-sweep'); n.removeEventListener('animationend', over); n.removeEventListener('animationcancel', over); };
-    n.addEventListener('animationend', over); n.addEventListener('animationcancel', over);
-    // Neither event comes when the pane was already out of sight, so the mark has a last hour as well.
-    clearTimeout(n.qtSweep); n.qtSweep = setTimeout(() => n.classList.remove('is-sweep'), 400);
-  }
   const well = p => { const w = p && $(':scope > :is(.panel-body, .dg-results)', p); return w && ($(':scope > textarea, :scope > .blocks-scroll, :scope > .qt-ink', w) || w); };
+  // The first answer: only its text comes in. The sheet under it, the headings and the fields stand still, and an answer
+  // that takes the place of another one just changes.
+  const solid = n => getComputedStyle(n).backgroundColor !== 'rgba(0, 0, 0, 0)', fieldsOf = n => n.matches('textarea') ? [n] : $$('textarea', n);
+  const holds = n => { const f = fieldsOf(n); return f.length ? f.some(x => x.value) : $$('*', n).some(x => !x.closest('.block-placeholder, [hidden]') && Array.from(x.childNodes).some(c => c.nodeType === 3 && c.data.trim())); };
+  const parts = n => Array.from(n.children).flatMap(c => solid(c) && c.children.length ? parts(c) : [c]);
+  function appear(n) {
+    if (!n || !n.checkVisibility() || (!byKey() && $('.dg-row', n))) return;   // rows come in by themselves
+    const f = fieldsOf(n); (f.length ? f : parts(n)).slice(0, 40).forEach(x => play(x, solid(x) ? [{ color: 'transparent' }, { color: getComputedStyle(x).color }] : [{ opacity: 0 }, { opacity: 1 }], { duration: 180, easing: 'ease' }));
+  }
   const rise = list => list.slice(0, 16).forEach((n, i) => play(n, [{ opacity: 0, transform: 'translateY(8px)' }, { opacity: 1, transform: 'none' }], { duration: 200, delay: Math.min(i, 5) * 30, fill: 'backwards' }));
 
   // Cleared text lifts off instead of blinking out.
@@ -17782,20 +17776,17 @@ const MENU = [
     if (b.matches('.qt-clear[data-action*="clear"]')) $$('textarea, input[type="text"]', b.closest('.tab-content')).filter(f => f.checkVisibility()).forEach(lift);
     if (b.id === 'dg-download') { const n = $('.qt-arrow', b), at = getComputedStyle(n).transform; play(n, [{ transform: at, opacity: 1, easing: FLOW }, { transform: 'translateY(7px)', opacity: 0, offset: .45 }, { transform: 'translateY(-7px)', opacity: 0, offset: .46, easing: FLOW }, { transform: at, opacity: 1 }], { duration: 300, easing: 'linear' }); }
     if (b.dataset.action === 'Compare.swap' && !$('svg', b).getAnimations().length) { play($('svg', b), [{ transform: 'rotate(0)' }, { transform: 'rotate(180deg)' }], { duration: 240, easing: 'cubic-bezier(0.77, 0, 0.175, 1)' }); const [x, y] = $$('.diff-edit textarea').filter(t => t.offsetWidth); play(x, [{ opacity: 0, transform: 'translateX(28px)' }, { opacity: 1, transform: 'none' }]); play(y, [{ opacity: 0, transform: 'translateX(-28px)' }, { opacity: 1, transform: 'none' }]); }
-    if (b.matches('.btn-primary, .qt-sheet > .btn-secondary, #dg-generate') && b.closest('.panel')) { const p = b.closest('.panel'); if (!$('.dg-row', p) && e.isTrusted) requestAnimationFrame(() => sweep(well(p))); }
     // More formats come up one after another; the button that called them does not move about.
     if (b.matches('.qt-rest')) requestAnimationFrame(() => rise($$('#dg-results.is-all .is-rare')));
   }, true);
-  window.QtMotion = { sweep, lift };
-  // Pasted data flows on into the result next to it.
-  // The curtain starts in the very frame the new answer lands, never over the old one.
-  const look = n => [n, ...$$('textarea, input', n)].map(f => { const text = f.value ?? f.textContent; return text.length + ':' + text.slice(0, 300); }).join('|');
+  window.QtMotion = { appear, lift };
+  // Pasted data flows on into the result next to it, in the very frame the answer lands.
   function arrive(n) {
-    if (!n || calm.matches || n.id === 'v-result') return;
+    if (!n || (calm.matches && !calm.system) || n.id === 'v-result' || holds(n)) return;
     // The text is read again only after something changed in it; a field changes without a sign, so a field is read every frame.
-    const was = look(n), typed = [n, ...$$('textarea, input', n)].some(f => 'value' in f), t0 = performance.now(); let dirty = typed;
+    const typed = fieldsOf(n).length > 0, t0 = performance.now(); let dirty = typed;
     const eye = new MutationObserver(() => { dirty = true; }); eye.observe(n, { childList: true, characterData: true, subtree: true });
-    const step = () => { const hit = dirty && look(n) !== was; dirty = typed; if (hit) sweep(n); if (hit || performance.now() - t0 >= 1500) eye.disconnect(); else requestAnimationFrame(step); }; requestAnimationFrame(step);
+    const step = () => { const hit = dirty && holds(n); dirty = typed; if (hit) appear(n); if (hit || performance.now() - t0 >= 1500) eye.disconnect(); else requestAnimationFrame(step); }; requestAnimationFrame(step);
   }
   document.addEventListener('paste', e => { const p = e.target.closest?.('#app-content textarea, #app-content .qt-expr input') && e.target.closest('.tab-content:not(#tab-testcase, #tab-pmscript, #tab-diff)'); if (p) $$('.main > .panel', p).filter(x => !x.contains(e.target) && x.checkVisibility()).forEach(x => arrive(well(x))); });
 
@@ -17869,7 +17860,7 @@ const MENU = [
       if (wait) return; wait = true; const moving = queued;
       requestAnimationFrame(() => {
         wait = false; const now = read(), old = was; was = now;
-        if (moving || queued || list.classList.contains('is-sweep') || !list.checkVisibility()) { learn(); return; }
+        if (moving || queued || !list.checkVisibility()) { learn(); return; }
         // Of a quick series of changes only the first one moves, and typing moves nothing.
         const quick = byKey() || performance.now() - last < 400, due = [];
         // A text that only got longer or shorter is the same text: it does not come in again.
@@ -17883,7 +17874,7 @@ const MENU = [
   });
   const enter = n => !melting && play(n, [{ opacity: 0, transform: 'translateY(6px)' }, { opacity: 1, transform: 'none' }], { duration: 200 });
   $$('.qt-alive').forEach(n => new MutationObserver(() => { if (!n.hidden && n.checkVisibility()) enter(n); }).observe(n, { attributes: true, attributeFilter: ['hidden'] }));
-  { const d = $('#tab-diff'); let on = d.classList.contains('show-result'); new MutationObserver(() => { const now = d.classList.contains('show-result'); if (now && !on) $$('.diff-result > :not(.is-sweep)', d).forEach(enter); on = now; }).observe(d, { attributes: true, attributeFilter: ['class'] }); }
+  { const d = $('#tab-diff'); let on = d.classList.contains('show-result'); new MutationObserver(() => { const now = d.classList.contains('show-result'); if (now && !on) $$('.diff-toolbar > :not(.qt-name)', d).forEach(enter); on = now; }).observe(d, { attributes: true, attributeFilter: ['class'] }); }
 
   // The validator's verdict is animated only when it changes, not on every keystroke.
   const box = $('#v-result'), dress = () => {
