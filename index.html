@@ -2321,6 +2321,8 @@ body[data-tool="time"] .dg-row-label { font-size: 13px !important; line-height: 
 .is-switching, .is-switching .theme-toggle { view-transition-name: none; } .is-switching::view-transition { pointer-events: none; }
 .is-switching #app-content { view-transition-name: qt-page; } .is-switching.is-regrouped .qt-tools { view-transition-name: qt-tabs; }
 ::view-transition-old(qt-page), ::view-transition-old(qt-tabs) { animation: qt-gone 200ms cubic-bezier(.4, 0, .2, 1) both; } ::view-transition-new(qt-page), ::view-transition-new(qt-tabs) { animation: qt-come 200ms cubic-bezier(.4, 0, .2, 1) both; }
+/* the browser would squeeze the old row of tools into the width of the new one: it keeps its own size and place, both rows have one middle */
+::view-transition-old(qt-tabs) { width: auto; left: 50%; translate: -50% 0; }
 /* the two are added up: the same dot in both keeps its colour all the way, or black would go grey in the middle */
 ::view-transition-old(qt-page), ::view-transition-new(qt-page), ::view-transition-old(qt-tabs), ::view-transition-new(qt-tabs) { mix-blend-mode: plus-lighter; }
 @keyframes qt-gone { to { opacity: 0; } } @keyframes qt-come { from { opacity: 0; } }
@@ -16601,16 +16603,12 @@ const MENU = [
   $$('.qt-cats [data-cat]', head).forEach(b => fits.observe(b));
   const center = () => { const on = $('[aria-selected="true"]', strip); if (on && tools.scrollWidth > tools.clientWidth) tools.scrollLeft = on.offsetLeft - (tools.clientWidth - on.offsetWidth) / 2; };
   function paint(prev) {
-    const t = current, same = prev && prev.cat === t.cat, was = strip.offsetWidth;
+    const t = current, same = prev && prev.cat === t.cat;
     $$('[data-cat]', head).forEach(b => b.setAttribute('aria-selected', String(b.dataset.cat === t.cat.id)));
     if (same) $$('button', strip).forEach(b => b.setAttribute('aria-selected', String(b.dataset.tool === t.id)));
     else {
       $$('button', strip).forEach(b => b.remove());
       strip.append(...t.cat.tools.map(x => { const b = el('button', '', x.name); b.type = 'button'; b.dataset.tool = x.id; b.dataset.tip = x.about; b.setAttribute('role', 'tab'); b.setAttribute('aria-selected', String(x === t)); fits.observe(b); return b; }));
-      const now = strip.offsetWidth;
-      // The new tabs stand in their places at once, only the ground under them opens to its width.
-      const cut = Math.max(0, (now - was) / 2);
-      if (prev && was && cut && !QtCalm.matches && innerWidth > 720 && document.documentElement.dataset.via !== 'key') strip.animate([{ clipPath: `inset(0px ${cut}px round 999px)` }, { clipPath: 'inset(0px 0px round 999px)' }], { duration: 240, easing: 'cubic-bezier(0.23, 1, 0.32, 1)' });
     }
     glide($('.qt-cats', head), !!prev); glide(strip, same);
     $('.qt-menu-btn span', head).textContent = t.cat.name; center();
