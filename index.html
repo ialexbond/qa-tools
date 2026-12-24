@@ -17864,10 +17864,14 @@ const MENU = [
   { const d = $('#tab-diff'); let on = d.classList.contains('show-result'); new MutationObserver(() => { const now = d.classList.contains('show-result'); if (now && !on) $$('.diff-result > :not(.is-sweep)', d).forEach(enter); on = now; }).observe(d, { attributes: true, attributeFilter: ['class'] }); }
 
   // The validator's verdict is animated only when it changes, not on every keystroke.
-  const box = $('#v-result'); let verdict = '';
-  new MutationObserver(() => {
+  const box = $('#v-result'), dress = () => {
     const ok = $('pre[style*="--success"]', box), bad = $('pre[style*="--danger"], pre[style*="--warn"]', box), now = bad ? 'bad' : ok ? 'ok' : '';
     if (ok && !bad && !$('.qt-ok', ok)) ok.innerHTML = '<span class="qt-ok"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9" pathLength="1"/><path d="M8 12.5l2.8 2.8L16.5 9.5" pathLength="1"/></svg>Ошибок нет</span>';
+    return now;
+  };
+  let verdict = dress();   // the answer to a saved text is already here, without any motion
+  new MutationObserver(() => {
+    const now = dress();
     if (now !== verdict) { clearTimeout(box.qtFresh); box.classList.toggle('is-fresh', !!now); box.qtFresh = setTimeout(() => box.classList.remove('is-fresh'), 800); } else box.classList.remove('is-fresh');
     verdict = now;
   }).observe(box, { childList: true });
