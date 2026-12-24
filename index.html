@@ -2363,6 +2363,18 @@ body[data-tool="time"] .dg-row-main { display: grid; grid-template-columns: 200p
 /* The theme changes in one step under the wave; only the sun and the moon turn by themselves. */
 .is-theming :not(.theme-icon-sun, .theme-icon-moon), .is-theming ::before, .is-theming ::after { transition: none !important; }
 ::view-transition-old(theme-toggle) { display: none; } ::view-transition-new(theme-toggle) { animation: none; }
+/* Another tab: the old working area melts into the new one, and what is the same in both stands still (see melt in the script).
+   The page around it is not in the picture at all (a picture draws letters a little differently, and that is seen as a flicker). */
+.is-switching, .is-switching .theme-toggle { view-transition-name: none; } .is-switching::view-transition { pointer-events: none; }
+.is-switching #app-content { view-transition-name: qt-page; } .is-switching.is-regrouped .qt-tools { view-transition-name: qt-tabs; }
+::view-transition-old(qt-page), ::view-transition-old(qt-tabs) { animation: qt-gone 200ms cubic-bezier(.4, 0, .2, 1) both; } ::view-transition-new(qt-page), ::view-transition-new(qt-tabs) { animation: qt-come 200ms cubic-bezier(.4, 0, .2, 1) both; }
+/* the two are added up: the same dot in both keeps its colour all the way, or black would go grey in the middle */
+::view-transition-old(qt-page), ::view-transition-new(qt-page), ::view-transition-old(qt-tabs), ::view-transition-new(qt-tabs) { mix-blend-mode: plus-lighter; }
+@keyframes qt-gone { to { opacity: 0; } } @keyframes qt-come { from { opacity: 0; } }
+/* what lies over the area keeps its own motion: the switch that was pressed, a hint, a notice */
+.is-switching .is-held { view-transition-name: qt-held; } .is-switching .tip-popup { view-transition-name: qt-hint; } .is-switching #snackbar { view-transition-name: qt-note; }
+.is-switching::view-transition-group(*) { animation: none; }
+::view-transition-old(qt-held), ::view-transition-old(qt-hint), ::view-transition-old(qt-note) { display: none; } ::view-transition-new(qt-held), ::view-transition-new(qt-hint), ::view-transition-new(qt-note) { animation: none; }
 /* a press is answered also where motion is off */
 :is(.btn-secondary:not(.cs-toggle), .btn-check, .qr-chip, .qr-seg-btn, .qt-icon, .panel-icon-btn, .copy-btn, .qt-row, .qt-pills > button):active:not(:disabled) { opacity: .75; }
 .copy-btn { transition: color 160ms ease, background-color 160ms ease, opacity 160ms ease; } .copy-btn :is(.copy-icon, .check-icon) { transition: opacity 150ms ease; }
@@ -17709,19 +17721,57 @@ const MENU = [
   }
   document.addEventListener('paste', e => { const p = e.target.closest?.('#app-content textarea, #app-content .qt-expr input') && e.target.closest('.tab-content:not(#tab-testcase, #tab-pmscript, #tab-diff)'); if (p) $$('.main > .panel', p).filter(x => !x.contains(e.target) && x.checkVisibility()).forEach(x => arrive(well(x))); });
 
-  // The frames of the page stand still. What is new on the screen fades in together, at one pace; what stayed is not touched.
-  const UNITS = '.qt-tools .qt-pills > button, .tab-content.active .main .panel > .qt-cap > :not(.qr-seg), .tab-content.active .main .panel > :is(.panel-body, .diff-pane) > *, .tab-content.active .main .panel > .dg-results > :nth-child(-n+40), .tab-content.active .dg-options, .tab-content.active .qr-form > *, .tab-content.active .qt-expr > *';
-  const units = () => new Map($$(UNITS).filter(n => n.checkVisibility()).map(n => [n, n.matches('.qt-name') ? n.textContent : '']));
-  let before = units(), pill = null, queued = false, depth = 0;
+  // Another tab: the old working area melts into the new one. What is the same in both stands still, nothing goes through
+  // an empty page. A browser without view transitions, the keyboard and a page with motion turned off change in one step.
+  // With a menu, a list or a pop-up open over the page it changes at once too: the thing that leaves has its own motion.
+  const TABS = '.qt-head [data-cat], .qt-tools [data-tool], .qr-seg-btn, .qr-types .qr-chip', OVER = '.qt-map:not([hidden]), .qt-more[open], .qt-pop[open], .rx-help[open], .custom-select.open, .qt-cal:not([hidden]), .qt-color:not([hidden])';
+  let melting = null, covered = false, waiting = 0;
+  function melt(change, pressed) {
+    const root = document.documentElement, held = pressed && pressed.closest('.qr-seg, .qr-types');
+    if (!document.startViewTransition || (calm.matches && !calm.system)) { change(); return; }
+    // A switch scrolled half out of its panel or of the page would come out over the edge, so it melts with the rest.
+    const inside = box => { if (!box) return true; const a = held.getBoundingClientRect(), b = box.getBoundingClientRect(); return a.top >= b.top && a.bottom <= b.bottom; };
+    $$('.is-held').forEach(n => n.classList.remove('is-held')); if (held && inside(held.closest('.panel-body')) && inside($('#app-content'))) held.classList.add('is-held');
+    root.classList.add('is-switching'); root.classList.toggle('is-regrouped', !!pressed && !pressed.closest('.qt-tools, #app-content'));
+    waiting++; const now = melting = document.startViewTransition(() => { waiting--; change(); });
+    const over = () => { if (melting !== now) return; melting = null; root.classList.remove('is-switching', 'is-regrouped'); $$('.is-held').forEach(n => n.classList.remove('is-held')); };
+    now.ready.catch(e => console.debug('The tab changed in one step', e)); now.finished.then(over, over);
+  }
+  // The press is held back until the old picture is taken, then it goes on to the tab as it was. While an earlier press
+  // still waits for that, the chosen tab is about to change, so a press on it counts too.
+  function press(tab, e) {
+    if (!tab || covered || tab.disabled || (!waiting && (tab.getAttribute('aria-pressed') || tab.getAttribute('aria-selected')) === 'true')) return false;
+    melt(() => tab.dispatchEvent(new MouseEvent('click', { bubbles: true, cancelable: true, view: window, detail: e.detail, clientX: e.clientX, clientY: e.clientY })), tab);
+    return true;
+  }
+  Object.assign(window.QtMotion, { melt, press });
+  // A melting area takes no presses itself, the browser gives them to what lies behind. Such a press ends the melting and is
+  // passed on; a tab only if nothing has been pressed since, or the older press would win. While the picture is being taken
+  // the whole page takes no presses either, so one let go at that moment is judged by where it began.
+  let ended = null, turn = 0, began = null;
+  window.addEventListener('pointerdown', e => { covered = !!$(OVER); ended = null; began = e.target.closest?.(TABS); if (!melting || !e.target.contains?.($('#app-content'))) return; ended = melting.finished; melting.skipTransition(); }, true);
+  window.addEventListener('click', e => {
+    if (!e.isTrusted || !e.detail) return;
+    const mine = ++turn;
+    if (ended) {
+      const pass = () => {
+        const under = document.elementFromPoint(e.clientX, e.clientY), button = under?.closest('button, a, summary, label'), tab = under?.closest(TABS);
+        under?.closest('input, textarea')?.focus({ preventScroll: true }); if (button && !(tab && mine !== turn) && !press(tab, e)) button.click();
+      };
+      ended.then(pass, pass); ended = null; return;
+    }
+    if (press(e.target.closest?.(TABS) || (melting && e.target === document.documentElement ? began : null), e)) { e.preventDefault(); e.stopImmediatePropagation(); }
+  }, true);
+
+  let pill = null, queued = false, depth = 0;
   function settle() {
-    queued = false; const now = units(), fresh = Array.from(now.keys()).filter(n => !before.has(n) || before.get(n) !== now.get(n));
-    if (!byKey()) fresh.filter(n => !fresh.some(o => o !== n && o.contains(n))).forEach(n => play(n, [{ opacity: 0 }, { opacity: 1 }], { duration: 160 }));
+    queued = false;
     // A switch that moved to another panel still slides from the place where it stood.
     if (pill) { const n = pill.node, was = pill.rect, r = n.getBoundingClientRect(); if (r.width && was.width && Math.abs(r.left - was.left) > 1 && !n.getAnimations().length) { const round = r.height / 2, wide = was.width / r.width; play(n, [{ transform: `translate(${was.left - r.left}px, 0) scaleX(${wide})`, borderRadius: `${round / wide}px / ${round}px` }, { transform: 'none', borderRadius: `${round}px / ${round}px` }]); } }
-    pill = null; before = now;
+    pill = null;
   }
   const queue = () => { if (!queued) { queued = true; requestAnimationFrame(settle); } };
-  window.addEventListener('click', e => { if (queued || depth++) return; setTimeout(() => { depth = 0; }); before = units(); const g = e.target.closest?.('.qr-seg'), n = g && $('.selection-indicator', g); pill = n && e.detail > 0 ? { node: n, rect: n.getBoundingClientRect() } : null; }, true);
+  window.addEventListener('click', e => { if (queued || depth++) return; setTimeout(() => { depth = 0; }); const g = e.target.closest?.('.qr-seg'), n = g && $('.selection-indicator', g); pill = n && e.detail > 0 ? { node: n, rect: n.getBoundingClientRect() } : null; }, true);
   window.addEventListener('click', e => { if (e.target.closest?.('.qr-seg-btn, .qr-types .qr-chip')) queue(); });
   new MutationObserver(queue).observe(document.body, { attributes: true, attributeFilter: ['data-tool'] });
   // A cleared field took the copied thing with it, so «Отменить» must not draw the old tick anew.
@@ -17753,7 +17803,7 @@ const MENU = [
       });
     }).observe(list, { childList: true, subtree: true });
   });
-  const enter = n => play(n, [{ opacity: 0, transform: 'translateY(6px)' }, { opacity: 1, transform: 'none' }], { duration: 200 });
+  const enter = n => !melting && play(n, [{ opacity: 0, transform: 'translateY(6px)' }, { opacity: 1, transform: 'none' }], { duration: 200 });
   $$('.qt-alive').forEach(n => new MutationObserver(() => { if (!n.hidden && n.checkVisibility()) enter(n); }).observe(n, { attributes: true, attributeFilter: ['hidden'] }));
   { const d = $('#tab-diff'); let on = d.classList.contains('show-result'); new MutationObserver(() => { const now = d.classList.contains('show-result'); if (now && !on) $$('.diff-result > :not(.is-sweep)', d).forEach(enter); on = now; }).observe(d, { attributes: true, attributeFilter: ['class'] }); }
 
