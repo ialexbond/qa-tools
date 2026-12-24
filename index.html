@@ -5953,6 +5953,13 @@ body[data-tool="values"] #app-content .qt-cap .qt-clear[data-action="DataGen.cle
             return out.join('\n');
         }
 
+        // URL-safe Base64 is read too; whitespace and newlines inside are ignored. Throws where the string is not Base64.
+        function bytesOf(raw) {
+            let b64 = raw.replace(/\s+/g, '').replace(/-/g, '+').replace(/_/g, '/');
+            while (b64.length % 4) b64 += '=';
+            return Uint8Array.from(atob(b64), c => c.charCodeAt(0));
+        }
+
         function decode(event, dataset) {
             errorAnchor = b64Encoded;
             hideError();
@@ -5960,11 +5967,7 @@ body[data-tool="values"] #app-content .qt-cap .qt-clear[data-action="DataGen.cle
             if (!raw) { showError('Вставьте base64 для декодирования'); return; }
             let bytes;
             try {
-                // Support URL-safe base64 too; ignore any embedded whitespace/newlines.
-                let b64 = raw.replace(/\s+/g, '').replace(/-/g, '+').replace(/_/g, '/');
-                while (b64.length % 4) b64 += '=';
-                const binary = atob(b64);
-                bytes = Uint8Array.from(binary, c => c.charCodeAt(0));
+                bytes = bytesOf(raw);
             } catch (e) {
                 showError('Ошибка декодирования: ' + e.message);
                 return;
@@ -5982,6 +5985,13 @@ body[data-tool="values"] #app-content .qt-cap .qt-clear[data-action="DataGen.cle
                 b64Text.value = decoded;
             }
             UI.freshResult('b64');
+        }
+
+        // A wrong Base64 that came back with the save is named again. A right one is left alone: its text came back too.
+        function recheck() {
+            const raw = b64Encoded.value.trim();
+            if (!raw) return;
+            try { bytesOf(raw); } catch (e) { decode(); }
         }
 
         // The one button converts from the side changed last (see UI.reversible).
@@ -6256,7 +6266,7 @@ body[data-tool="values"] #app-content .qt-cap .qt-clear[data-action="DataGen.cle
                 if (!saved.blob) await decodeImage();   // cleared before its picture was ready
             };
         }
-        return { convert, encode, decode, clear, copyText, copyEncoded, setMode, pickImage, loadImage, encodeImage, decodeImage, convertImage, clearImage, copyImageEncoded, pasteText, pasteImage, imageFormatChange, parseImageBase64, getState, setState, captureUndo };
+        return { convert, encode, decode, recheck, clear, copyText, copyEncoded, setMode, pickImage, loadImage, encodeImage, decodeImage, convertImage, clearImage, copyImageEncoded, pasteText, pasteImage, imageFormatChange, parseImageBase64, getState, setState, captureUndo };
     })();
 
     // --- Postman (Tab 5: Postman Scripts) ---
@@ -17565,7 +17575,7 @@ const MENU = [
   document.addEventListener('input', e => { const tab = e.target.closest('.tab-content:not(#tab-data)'); if (tab && !$$('textarea, .qt-expr input, #dg-date-input', tab).some(n => n.value.trim() && !n.closest('.qt-vault'))) $$('.error.show', tab).forEach(n => n.classList.remove('show')); });
   document.addEventListener('input', e => { if (e.target.id === 'jwt-input' && !e.target.value.trim()) JWT.drop(); });
   // A saved text comes back together with its answer.
-  if (val('v-input')) Validator.validate(); if (val('s-input')) Schema.generate(); else blank('s-output');
+  if (val('v-input')) Validator.validate(); if (val('s-input')) Schema.generate(); else blank('s-output'); Base64.recheck();
   const poke = f => f && f.value.trim() && f.dispatchEvent(new Event('input', { bubbles: true }));
   // A token that does not match the fields next to it: say which side is newer, or what is wrong with it.
   addEventListener('load', () => {
