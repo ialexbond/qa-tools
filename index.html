@@ -3887,6 +3887,14 @@ body[data-tool="values"] #app-content .qt-cap .qt-clear[data-action="DataGen.cle
         setTimeout(() => URL.revokeObjectURL(url), 1000);
     }
 
+    // Makes these nodes the whole content of a box. A node already in its place is not taken out and put back.
+    function placeNodes(box, nodes) {
+        const wanted = new Set(nodes);
+        Array.from(box.childNodes).forEach(node => { if (!wanted.has(node)) node.remove(); });
+        let spot = box.firstChild;
+        nodes.forEach(node => { if (node === spot) spot = spot.nextSibling; else box.insertBefore(node, spot); });
+    }
+
     // Puts new content into a box and leaves the nodes that came out the same. Returns how many stayed.
     const madeOf = new WeakMap();
     function keepSame(box, content) {
@@ -3908,9 +3916,7 @@ body[data-tool="values"] #app-content .qt-cap .qt-clear[data-action="DataGen.cle
             });
             return same;
         });
-        old.forEach(node => { if (!kept.has(node)) node.remove(); });
-        let spot = box.firstChild;
-        all.forEach(node => { if (node === spot) spot = spot.nextSibling; else box.insertBefore(node, spot); });
+        placeNodes(box, all);
         return kept.size;
     }
     // The tick stays while the button still copies the very same text.
@@ -4896,7 +4902,7 @@ body[data-tool="values"] #app-content .qt-cap .qt-clear[data-action="DataGen.cle
             const states = Array.from(root.querySelectorAll('.error, .result-state, .example-preview, details')).map(node => [node, node.hidden, node.className, node.style.cssText, node.open]);
             const stamp = results.get(rootId.replace('tab-', ''))?.stamp;
             return () => {
-                containers.forEach(([node, children, style, hidden, className]) => { node.replaceChildren(...children); node.style.cssText = style; node.hidden = hidden; node.className = className; });
+                containers.forEach(([node, children, style, hidden, className]) => { placeNodes(node, children); node.style.cssText = style; node.hidden = hidden; node.className = className; });
                 controls.forEach(([node, value, checked, type, className, invalid]) => { if (node.isConnected) { if (node.tagName === 'INPUT') node.type = type; node.value = value; node.checked = checked; node.className = className; if (invalid === null) node.removeAttribute('aria-invalid'); else node.setAttribute('aria-invalid', invalid); } });
                 flags.forEach(([node, value, label, tip]) => { node.setAttribute('aria-pressed', value); if (label) node.setAttribute('aria-label', label); if (tip) node.dataset.tip = tip; });
                 states.forEach(([node, hidden, className, style, open]) => { node.hidden = hidden; node.className = className; node.style.cssText = style; if (node.tagName === 'DETAILS') node.open = open; });
@@ -17630,10 +17636,11 @@ const MENU = [
   // cURL stays where it was pasted; the line under it says what was read from it.
   const curl = $('#tc-curl'), line = el('div', 'qt-read'); curl.after(line); let rest;
   const read = () => {
-    const t = curl.value.trim(), url = val('tc-url'); line.replaceChildren(); if (!t) return;
-    if (!/^curl\s/.test(t)) { line.append('Команда начинается со слова curl'); return; } if (!url) return;
+    const t = curl.value.trim(), url = val('tc-url'), said = document.createDocumentFragment();
+    if (t && !/^curl\s/.test(t)) said.append('Команда начинается со слова curl');
+    if (!/^curl\s/.test(t) || !url) { keepSame(line, said); return; }
     const heads = val('tc-headers').split('\n').filter(x => x.trim()).length, word = heads % 10 === 1 && heads % 100 !== 11 ? 'заголовок' : heads % 10 > 1 && heads % 10 < 5 && (heads % 100 < 10 || heads % 100 > 20) ? 'заголовка' : 'заголовков';
-    line.append(el('b', '', val('tc-method')), ' ' + url.replace(/^https?:\/\//, ''), el('span', '', [heads && `${heads} ${word}`, val('tc-body').trim() && 'тело'].filter(Boolean).join(', ')));
+    said.append(el('b', '', val('tc-method')), ' ' + url.replace(/^https?:\/\//, ''), el('span', '', [heads && `${heads} ${word}`, val('tc-body').trim() && 'тело'].filter(Boolean).join(', '))); keepSame(line, said);
   };
   curl.addEventListener('input', () => { line.replaceChildren(); clearTimeout(rest); rest = setTimeout(read, PAUSE); });
   curl.addEventListener('curlread', () => { clearTimeout(rest); read(); }); curl.addEventListener('change', read);
