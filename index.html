@@ -2208,7 +2208,7 @@ textarea::placeholder, input::placeholder { font-family: var(--sans); }
 .panel > .panel-body:has(> .qt-ink) { padding: 0; } #jwt-status { padding: 0 16px 14px; font: 14px/20px var(--sans); }
 #tab-data .dg-settings { flex: 0 0 468px; } body[data-tool="time"] #tab-data .dg-settings { flex-basis: 380px; }
 body:not([data-tool="time"]) .qt-time, #dg-types :is([data-type="date"], [data-type="text"]), body:not([data-tool="fish"]) .qt-fish, body[data-tool="time"] :is(#dg-types, #dg-generate, #dg-count-field), body[data-tool="fish"] :is(#dg-types, #dg-count-field) { display: none !important; }
-#tab-qr .qr-types { gap: 6px; } #tab-qr .qr-types .is-out { display: none; }
+#tab-qr .qr-types { gap: 6px; }
 .qr-options { display: flex; flex-wrap: wrap; gap: 8px; } .qr-options .options-label { display: none; }
 .qr-stage canvas { border-radius: 16px; box-shadow: none; }
 .qt-code summary { min-height: 40px; }
@@ -2365,7 +2365,7 @@ body[data-tool="time"] .dg-row-main { display: grid; grid-template-columns: 200p
 .is-switching::view-transition-group(*) { animation: none; }
 ::view-transition-old(qt-held), ::view-transition-old(qt-hint), ::view-transition-old(qt-note) { display: none; } ::view-transition-new(qt-held), ::view-transition-new(qt-hint), ::view-transition-new(qt-note) { animation: none; }
 /* a press is answered also where motion is off; not by a check box, a row of a menu or a button that opens one: the tick or the menu is the answer */
-:is(.btn-secondary:not(.cs-toggle), .qr-chip, .qr-seg-btn, .qt-icon, .panel-icon-btn, .copy-btn, .qt-pills > button):active:not(:disabled, summary, .qr-type-more, .qt-sheet *) { opacity: .75; }
+:is(.btn-secondary:not(.cs-toggle), .qr-chip, .qr-seg-btn, .qt-icon, .panel-icon-btn, .copy-btn, .qt-pills > button):active:not(:disabled, summary, .qt-sheet *) { opacity: .75; }
 .copy-btn { transition: color 160ms ease, background-color 160ms ease, opacity 160ms ease; } .copy-btn :is(.copy-icon, .check-icon) { transition: opacity 150ms ease; }
 .tip-popup { transition: opacity 125ms var(--flow); } .tip-popup.is-instant { transition: none; }
 /* what only a mouse can call up: on a phone a hover would stay after the tap */
@@ -2386,7 +2386,7 @@ body[data-tool="time"] .dg-row-main { display: grid; grid-template-columns: 200p
   .dg-value-btn.copied .check-icon * { animation: qt-draw 200ms var(--soft); }
   :is(.kv-row .btn-secondary, .out-block .block-copy).copied::before { animation: qt-wipe 200ms var(--soft); }
   #app-content :is(.btn-primary, .btn-secondary, .btn-check, .qr-chip, .cs-toggle, .panel-icon-btn), .qt-icon, .qt-head .theme-toggle { transition: background-color 160ms ease, color 160ms ease, opacity 160ms ease, transform 160ms var(--flow); }
-  #app-content :is(.btn-primary, .btn-secondary:not(.cs-toggle), .qr-chip, .panel-icon-btn):not(:disabled, [aria-disabled="true"], summary, .qr-type-more, .qt-sheet *):active, .qt-icon:not(summary):active, .qt-head .theme-toggle:active { transform: scale(.97); transition-duration: 100ms; }
+  #app-content :is(.btn-primary, .btn-secondary:not(.cs-toggle), .qr-chip, .panel-icon-btn):not(:disabled, [aria-disabled="true"], summary, .qt-sheet *):active, .qt-icon:not(summary):active, .qt-head .theme-toggle:active { transform: scale(.97); transition-duration: 100ms; }
   /* icons that show what they do */
   .qt-knob { transition: transform 240ms var(--flow); } [open] > .qt-icon .qt-knob:nth-of-type(1) { transform: translateX(-7px); } [open] > .qt-icon .qt-knob:nth-of-type(2) { transform: translateX(7px); }
   /* the three dots: a wave under the mouse (see the shell script), upright while the menu is open */
@@ -2399,7 +2399,7 @@ body[data-tool="time"] .dg-row-main { display: grid; grid-template-columns: 200p
   .theme-toggle :is(.theme-icon-sun, .theme-icon-moon) { transition: opacity 160ms ease, transform 240ms var(--flow), rotate 200ms ease; }
   .qr-eye[aria-pressed="true"] .qr-eye-off path:last-child { animation: qt-draw 160ms var(--flow); }
   .field-details > summary > svg, .qr-decor-title > svg { transition: transform 180ms var(--flow); } :is(.field-details, .qr-decor)[open] > summary > svg { transition-duration: 240ms; }
-  .cs-toggle svg, .qt-pop > summary > svg, .qr-type-more svg, .qt-rest svg { transition: transform 200ms var(--flow); } .qt-pop[open] > summary.btn-secondary > svg { transform: rotate(180deg); }
+  .cs-toggle svg, .qt-pop > summary > svg, .qt-rest svg { transition: transform 200ms var(--flow); } .qt-pop[open] > summary.btn-secondary > svg { transform: rotate(180deg); }
   :is(.qr-drop, .b64-drop) svg { transition: transform 200ms var(--flow); } :is(.qr-drop, .b64-drop):is(.dragover, .drag) svg { transform: translateY(-4px); }
   .is-fresh .qt-ok svg * { animation: qt-draw 200ms var(--soft); } .is-fresh .qt-ok svg path { animation-delay: 60ms; animation-fill-mode: backwards; }
   .is-fresh .out-block { animation: qt-rise 160ms var(--flow); }
@@ -2477,7 +2477,7 @@ body[data-tool="time"] .dg-row-main { display: grid; grid-template-columns: 200p
 #tab-diff .diff-identical { display: flex; flex-direction: column; gap: 2px; padding: 16px; color: var(--ok-text); font: 500 15px/22px var(--sans); text-align: left; } .diff-identical span { color: var(--text-dim); font-weight: 400; }
 
 /* --- one look for a choice: a raised pill in a tray, black only for the main action --- */
-#app-content #qr-types { padding: 4px; gap: 0; border-radius: 22px; background: var(--field); width: fit-content; max-width: 100%; } #app-content .panel-body .qr-types .qr-chip { background: none; color: var(--text-dim); height: 32px; min-height: 32px; padding: 0 14px; } #app-content .panel-body .qr-types .qr-chip:hover { color: var(--text); }
+#app-content #qr-types { padding: 4px; gap: 0; border-radius: 999px; background: var(--field); width: fit-content; max-width: 100%; } #app-content .panel-body .qr-types .qr-chip { background: none; color: var(--text-dim); height: 32px; min-height: 32px; padding: 0 14px; } #app-content .panel-body .qr-types .qr-chip:hover { color: var(--text); }
 #app-content .panel-body .qr-types .qr-chip[aria-pressed="true"] { background: var(--pill-on); color: var(--text); box-shadow: var(--rise); font-weight: 600; } #app-content .panel-body .qr-logos [aria-pressed="true"] { background: var(--pill-on); color: var(--text); box-shadow: 0 0 0 2px var(--text-muted); }
 
 
@@ -2521,12 +2521,16 @@ label[for="ps-response"] { display: none !important; }
   #tab-diff .diff-edit > .main { flex: 0 0 auto !important; } #tab-diff .diff-edit > .main > .panel { flex: 0 0 auto !important; } #tab-diff .diff-edit > .main > .panel > .panel-body { min-height: 0; flex: 0 0 auto; }
   #tab-diff .diff-edit > .main > .panel > .panel-body > textarea { field-sizing: content; }
   .form-scroll .form-group { flex: none; }
-  #app-content .panel-body #qr-types .qr-chip { padding: 0 7px; height: 36px; min-height: 36px; } #app-content #qr-types { width: auto; }
+  #app-content .panel-body #qr-types .qr-chip { height: 36px; min-height: 36px; }
   body[data-tool="time"] #app-content .dg-value { min-height: 0; } #app-content .dg-value-btn { position: relative; } #app-content .dg-value-btn::after { content: ''; position: absolute; inset: -10px 0; }
   /* an answer that is not there yet takes no room under the field */
   .main > .panel.is-empty:not(.is-bad), #tab-diff:not(.show-result) .diff-result:not(.is-bad) { display: none !important; }
   .qt-tools { -webkit-mask-image: linear-gradient(90deg, transparent, #000 var(--fl, 0px), #000 calc(100% - var(--fr, 0px)), transparent); mask-image: linear-gradient(90deg, transparent, #000 var(--fl, 0px), #000 calc(100% - var(--fr, 0px)), transparent); }
 }
+/* A row that does not fit goes on to the side and fades out there. */
+#app-content #qr-types { flex-wrap: nowrap; overflow: auto hidden; overscroll-behavior-x: contain; scrollbar-width: none; scroll-padding-inline: 40px; -webkit-mask-image: linear-gradient(90deg, transparent, #000 var(--fl, 0px), #000 calc(100% - var(--fr, 0px)), transparent); mask-image: linear-gradient(90deg, transparent, #000 var(--fl, 0px), #000 calc(100% - var(--fr, 0px)), transparent); }
+#app-content #qr-types::-webkit-scrollbar, .qt-tools::-webkit-scrollbar { display: none; } #app-content #qr-types .qr-chip { flex: none; }
+.is-pulled { cursor: grabbing; } .is-pulled * { pointer-events: none; }
 /* Little room: «Очистить» of the JSON check stands in «Ещё», so the header keeps its name and only the buttons used every time. */
 @media (min-width: 351px) and (max-width: 720px) { #app-content .qt-acts { gap: 8px; } }
 #app-content .qt-sheet > .btn-secondary.qt-spare { display: none; }
@@ -2606,10 +2610,6 @@ body[data-tool="values"] #app-content .dg-value-btn { align-items: flex-start; }
 #tab-pmscript .form-group:has(> #ps-query-fields > .block-placeholder) { display: none; }
 
 /* ===== QR kinds: one row while it fits; the button for the rest stands apart from the choices ===== */
-.qr-type-row { display: flex; align-items: flex-start; gap: 8px; flex-shrink: 0; } .qr-type-row .qr-types { min-width: 0; flex: 0 1 auto; } .qr-type-more[hidden] { display: none !important; }
-#app-content .panel-body .qr-type-more { flex: none; height: 40px; padding: 0 14px; background: none; box-shadow: inset 0 0 0 1.5px var(--border); color: var(--text-dim); display: inline-flex; align-items: center; gap: 8px; } #app-content .panel-body .qr-type-more:hover { background: var(--field); color: var(--text); }
-.qr-type-row.is-open .qr-type-more svg { transform: rotate(180deg); }
-@media (max-width: 720px) { #app-content .panel-body .qr-type-more { width: 44px; height: 44px; padding: 0; justify-content: center; } .qr-type-more span { display: none; } }
 
 /* ===== option rows: one line each, one height, the tick in the middle ===== */
 #app-content .qt-sheet > :is(.btn-check, .btn-secondary) { min-height: 40px; height: auto; padding: 8px 12px; } #app-content .qt-sheet > .btn-check { display: grid; grid-template-columns: 18px minmax(0, 1fr); gap: 0 12px; align-items: center; }
@@ -2641,7 +2641,7 @@ body[data-tool="values"] #app-content .dg-value-btn { align-items: flex-start; }
 body[data-tool="time"] .dg-row-label { white-space: nowrap; }
 
 /* ===== a button that unfolds more looks like a button before the mouse finds it ===== */
-#app-content :is(.qt-rest, .qr-type-more) { display: inline-flex; align-items: center; gap: 8px; background: none; box-shadow: inset 0 0 0 1.5px var(--border-strong); color: var(--text); } #app-content :is(.qt-rest, .qr-type-more):hover { background: var(--field); }
+#app-content .qt-rest { display: inline-flex; align-items: center; gap: 8px; background: none; box-shadow: inset 0 0 0 1.5px var(--border-strong); color: var(--text); } #app-content .qt-rest:hover { background: var(--field); }
 #app-content .qt-rest { margin: 8px 16px 16px; height: 36px; min-height: 36px; padding: 0 14px; } .qt-rest[aria-expanded="true"] svg { transform: rotate(180deg); }
 
 /* ===== words in a panel header that can be pressed carry a quiet ground at rest ===== */
@@ -2754,7 +2754,7 @@ p.qt-ver { margin: 0; padding: 12px 14px 8px; }
   @keyframes qt-fade { from { opacity: 0; } }
 }
 /* called up from the keyboard: at once. Transitions only, so that taking the mouse again replays nothing. */
-html[data-via="key"] :is(.qt-map, .qt-dim, .qt-glide, .qt-brand > svg, .qt-menu-btn line, .qt-pop > .qt-sheet, .qt-more > div, .cs-dropdown, .cs-toggle svg, .qt-cal, .qt-color, .rx-help > .field-details-body, .field-details > summary > svg, .qr-decor-title > svg, .qt-pop > summary > svg, .qt-more .qt-icon svg, .qt-knob, .qr-type-more svg, .qt-rest svg) { transition: none; }
+html[data-via="key"] :is(.qt-map, .qt-dim, .qt-glide, .qt-brand > svg, .qt-menu-btn line, .qt-pop > .qt-sheet, .qt-more > div, .cs-dropdown, .cs-toggle svg, .qt-cal, .qt-color, .rx-help > .field-details-body, .field-details > summary > svg, .qr-decor-title > svg, .qt-pop > summary > svg, .qt-more .qt-icon svg, .qt-knob, .qt-rest svg) { transition: none; }
 html[data-via="key"] :is(.field-details, .qr-decor, .qt-pop, .qt-more)::details-content { transition: none; }
 
 /* ===== sheets lie over the page (place() in the shell script); a scroll bar stands in the margin and moves nothing ===== */
@@ -17234,22 +17234,6 @@ const MENU = [
     show(good ? 'верна' : 'не совпадает с секретом', good ? 'is-ok' : 'is-off');
   }
   setInterval(verify, 200); verify();
-
-  // --- QR kinds: everything that fits stands in the row; the rest waits under a separate button and opens downwards ---
-  const types = $('#qr-types'), row = el('div', 'qr-type-row'), more = el('button', 'btn-secondary qr-type-more'); more.type = 'button';
-  more.innerHTML = '<span></span><svg width="10" height="6" viewBox="0 0 10 6" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M1 1l4 4 4-4"/></svg>';
-  types.before(row); row.append(types, more); let open = false, busy = false;
-  function fit() {
-    if (busy || !row.clientWidth) return; busy = true;
-    const chips = $$('.qr-chip', types); chips.forEach(c => c.classList.remove('is-out')); more.hidden = false; row.classList.toggle('is-open', open);
-    $('span', more).textContent = open ? 'Меньше' : 'Ещё'; more.setAttribute('aria-expanded', String(open)); more.setAttribute('aria-label', open ? 'Меньше видов' : 'Ещё виды');
-    const need = c => c.offsetWidth + .5, total = chips.reduce((s, c) => s + need(c), 8);
-    if (total <= row.clientWidth) { more.hidden = true; row.classList.remove('is-open'); }
-    else if (!open) { let left = row.clientWidth - more.offsetWidth - 8 - 8; const on = chips.find(c => c.getAttribute('aria-pressed') === 'true'); if (on) left -= need(on); let full = false; const out = chips.filter(c => { if (c === on) return false; if (!full && need(c) <= left) { left -= need(c); return false; } full = true; return true; }); out.forEach(c => c.classList.add('is-out')); }
-    busy = false;
-  }
-  more.addEventListener('click', () => { const was = $$('.is-out', types); open = !open; fit(); if (open && !QtCalm.matches && document.documentElement.dataset.via !== 'key') was.forEach((c, i) => c.animate([{ opacity: 0, transform: 'translateY(-6px)' }, { opacity: 1, transform: 'none' }], { duration: 200, delay: Math.min(i, 5) * 30, fill: 'backwards', easing: 'cubic-bezier(0.23, 1, 0.32, 1)' })); });
-  new ResizeObserver(fit).observe(row); new MutationObserver(fit).observe(types, { subtree: true, childList: true, attributes: true, attributeFilter: ['aria-pressed'] }); document.fonts?.ready.then(fit); fit();
 })();
 
 // A styled scroll bar takes the cursor of its box, so over the bar of a text field the mouse turned into a text cursor.
@@ -17703,9 +17687,37 @@ const MENU = [
   const empties = () => $$('.tab-content.active .main > .panel:last-child').forEach(p => { const w = $(':scope > :is(.panel-body, .dg-results)', p); if (w) p.classList.toggle('is-empty', bare(w)); });
   new MutationObserver(() => { mark(); empties(); }).observe($('#app-content'), { childList: true, subtree: true }); mark(); empties();
   document.addEventListener('app:tabchange', () => setTimeout(empties)); document.addEventListener('click', () => setTimeout(empties, 30));
-  // The row of tools fades out on the side where it goes on.
-  const bar = $('.qt-tools'), fade = () => { const l = bar.scrollLeft, r = bar.scrollWidth - bar.clientWidth - l; bar.style.setProperty('--fl', l > 4 ? '28px' : '0px'); bar.style.setProperty('--fr', r > 4 ? '28px' : '0px'); };
-  bar.addEventListener('scroll', fade, { passive: true }); window.addEventListener('resize', fade); new MutationObserver(() => setTimeout(fade, 30)).observe(document.body, { attributes: true, attributeFilter: ['data-tool'] }); setTimeout(fade, 100);
+  // A row that does not fit goes on to the side: it fades out there, and a finger, the mouse wheel or a pull with the mouse moves it.
+  const slide = row => {
+    let goal = null, rest, grip = null;
+    const room = () => row.scrollWidth - row.clientWidth;
+    const fade = () => { const l = row.scrollLeft, r = room() - l; row.style.setProperty('--fl', l > 4 ? '28px' : '0px'); row.style.setProperty('--fr', r > 4 ? '28px' : '0px'); };
+    const go = (left, now) => { goal = Math.max(0, Math.min(room(), left)); if (Math.abs(goal - row.scrollLeft) < 1) { goal = null; return; } row.scrollTo({ left: goal, behavior: now || QtCalm.matches ? 'auto' : 'smooth' }); };
+    row.addEventListener('scroll', () => { fade(); clearTimeout(rest); rest = setTimeout(() => { goal = null; }, 150); }, { passive: true });
+    row.addEventListener('wheel', e => {   // at the end of the row the wheel moves the page again
+      if (e.ctrlKey || e.shiftKey || Math.abs(e.deltaX) >= Math.abs(e.deltaY)) return;
+      const from = goal ?? row.scrollLeft, by = e.deltaMode ? e.deltaY * 32 : e.deltaY; if (by < 0 ? from < 1 : from > room() - 1) return;
+      e.preventDefault(); go(from + by);
+    }, { passive: false });
+    row.addEventListener('pointerdown', e => { if (e.pointerType === 'mouse' && !e.button && room() > 0) grip = { x: e.clientX, left: row.scrollLeft, far: false }; });
+    // Letting go after a pull presses nothing: the click comes while the buttons still take no mouse.
+    const drop = () => { if (grip?.far) setTimeout(() => row.classList.remove('is-pulled')); grip = null; };
+    window.addEventListener('pointermove', e => { if (!grip) return; if (!e.buttons) { drop(); return; } const by = e.clientX - grip.x; if (!grip.far && Math.abs(by) < 6) return; grip.far = true; row.classList.add('is-pulled'); row.scrollTo({ left: grip.left - by, behavior: 'auto' }); });
+    for (const t of ['pointerup', 'pointercancel']) window.addEventListener(t, drop);
+    new ResizeObserver(fade).observe(row); document.fonts?.ready.then(fade);
+    return { fade, go, room, moving: () => goal !== null };
+  };
+  const bar = slide($('.qt-tools')); new MutationObserver(() => setTimeout(bar.fade, 30)).observe(document.body, { attributes: true, attributeFilter: ['data-tool'] }); setTimeout(bar.fade, 100);
+  // The chosen QR kind is always seen whole, with a piece of its neighbour.
+  const kinds = $('#qr-types'), kindRow = slide(kinds), PEEK = 40;
+  const showKind = now => {
+    const on = $('[aria-pressed="true"]', kinds); if (!on || kindRow.room() < 1) { kindRow.fade(); return; }
+    const a = kinds.getBoundingClientRect(), b = on.getBoundingClientRect(), by = Math.min(0, b.left - PEEK - a.left) || Math.max(0, b.right + PEEK - a.right);
+    if (by) kindRow.go(kinds.scrollLeft + by, now || document.documentElement.dataset.via === 'key'); kindRow.fade();
+  };
+  // The kinds grow when their font comes and when one is chosen, so each of them is watched too.
+  const size = new ResizeObserver(() => showKind(!kindRow.moving())), follow = () => { size.disconnect(); [kinds, ...kinds.children].forEach(n => size.observe(n)); }; follow();
+  new MutationObserver(list => { const anew = list.some(m => m.type === 'childList'); if (anew) follow(); showKind(anew); }).observe(kinds, { subtree: true, childList: true, attributes: true, attributeFilter: ['aria-pressed'] });
 
   // Code looks like code in every tool, not only in the schema.
   const paint = box => new MutationObserver(() => $$('.out-block > pre:not([data-ink])', box).forEach(n => { n.dataset.ink = '1'; if (/[{[("]/.test(n.textContent) && n.textContent.length < 200000) n.innerHTML = highlightJson(escHtml(n.textContent)); })).observe(box, { childList: true, subtree: true });
