@@ -331,8 +331,6 @@
             white-space: nowrap;
             transition: color 120ms ease, border-color 120ms ease, background 120ms ease;
         }
-        .btn-check:hover { color: var(--text); border-color: var(--border-strong); }
-        .btn-check:active,
         .btn-check:has(input:checked) {
             color: var(--text);
             background: var(--accent-soft);
@@ -688,7 +686,6 @@
             scale: -1 1;
             transform-origin: center;
         }
-        .cb-wrap:hover .cb-path { stroke: var(--text-secondary); }
         .cb-wrap input:checked ~ svg .cb-path,
         .btn-check[aria-pressed="true"] .cb-path {
             stroke-dasharray: 0 262 70 9999999;
@@ -2125,11 +2122,11 @@ body { background: var(--bg); }
 
 /* --- controls: pills without outlines --- */
 #app-content :is(.btn-primary, .btn-secondary, .cs-toggle, .btn-check, .qr-chip, .qr-color) { font-family: var(--sans); font-size: 14px; font-weight: 500; letter-spacing: 0; border-radius: 999px; padding: 0 16px; border-color: transparent; background: var(--surface); color: var(--text); }
-#app-content :is(.btn-secondary, .cs-toggle, .btn-check, .qr-chip, .qr-color):hover { background: var(--surface3); }
+#app-content :is(.btn-secondary, .cs-toggle, .qr-chip, .qr-color):hover { background: var(--surface3); }
 #app-content .btn-primary { background: var(--accent); color: var(--accent-text); font-weight: 600; padding: 0 20px; }
 #app-content :is(.btn-secondary, .cs-toggle):disabled { opacity: .45; }
 #app-content .panel-body :is(.btn-secondary, .cs-toggle, .btn-check, .qr-chip, .qr-color) { background: var(--field); }
-#app-content .panel-body :is(.btn-secondary, .cs-toggle, .btn-check, .qr-chip, .qr-color):hover { background: var(--surface3); }
+#app-content .panel-body :is(.btn-secondary, .cs-toggle, .qr-chip, .qr-color):hover { background: var(--surface3); }
 #app-content .qr-chip[aria-pressed="true"], #app-content .qr-logos [aria-pressed="true"] { background: var(--accent); color: var(--accent-text); font-weight: 500; }
 #app-content :is(.tool-field, .form-row, .status-row) .cs-toggle { border-radius: 12px; }
 #app-content .qr-seg { padding: 4px; gap: 0; border: 0; border-radius: 999px; background: var(--surface); }
@@ -2140,9 +2137,6 @@ body { background: var(--bg); }
 .cs-option { height: 36px; border-radius: 10px; font-size: 14px; }
 :is(.panel-icon-btn, .copy-btn) { width: 36px; height: 36px; border: 0; border-radius: 999px; background: none; color: var(--text-dim); }
 :is(.panel-icon-btn, .copy-btn):hover { background: var(--surface3); color: var(--text); }
-.copy-btn.is-named { width: auto; padding: 0 14px 0 12px; gap: 8px; display: inline-flex; align-items: center; background: var(--well); box-shadow: var(--lift); color: var(--text); font: 500 14px/1 var(--sans); }
-.copy-btn.is-named svg { position: static; } .copy-btn.is-named .check-icon { display: none; } .copy-btn.is-named.copied .copy-icon { display: none; } .copy-btn.is-named.copied .check-icon { display: block; }
-.copy-btn.is-named::after { content: 'Копировать'; } .copy-btn.is-named.copied::after { content: 'Готово'; }
 
 /* --- a panel is a tray, the work sits in its well --- */
 .main { gap: 12px; }
@@ -2186,9 +2180,10 @@ textarea::placeholder, input::placeholder { font-family: var(--sans); }
 .qt-pop > summary em { font-style: normal; color: var(--text-muted); }
 .qt-sheet { position: absolute; z-index: 35; top: calc(100% + 8px); right: 0; width: 320px; padding: 8px; background: var(--pop); border: 1px solid var(--border); border-radius: 20px; box-shadow: var(--float); }
 #app-content .qt-sheet > :is(.btn-check, .btn-secondary) { width: 100%; height: auto; min-height: 44px; padding: 10px 12px; border-radius: 14px; background: none; display: flex; flex-wrap: wrap; justify-content: flex-start; align-items: center; gap: 2px 10px; text-align: left; font-weight: 500; white-space: normal; }
-#app-content .qt-sheet > :is(.btn-check, .btn-secondary):hover { background: var(--field); }
+#app-content .qt-sheet > .btn-secondary:hover { background: var(--field); }
 .qt-sheet small { flex-basis: 100%; padding-left: 26px; font: 400 13px/18px var(--sans); color: var(--text-muted); }
 .qt-sheet > .btn-secondary small { padding-left: 0; }
+.qt-sheet > .qt-why { display: block; padding: 6px 12px 8px; } #app-content .qt-sheet > .btn-secondary.qt-do { display: grid; grid-template-columns: 18px minmax(0, 1fr); gap: 0 12px; color: var(--text); } #v-result .out-block > pre { white-space: pre-wrap; overflow-wrap: anywhere; } .qt-sheet > [hidden] { display: none !important; }
 .qt-sheet > .custom-select { display: flex; }
 #app-content .qt-sheet .cs-toggle { width: 100%; min-height: 44px; padding: 0 12px; border-radius: 14px; background: none; justify-content: flex-start; } #app-content .qt-sheet .cs-toggle svg { margin-left: auto; }
 #app-content .qt-sheet .cs-toggle:hover { background: var(--field); }
@@ -2281,7 +2276,7 @@ body:not([data-tool="time"]) .qt-time, #dg-types :is([data-type="date"], [data-t
 .qt-found:has(#ps-fields > .block-placeholder) , #ps-parse-status, #dg-generation-state, .qr-req { display: none !important; }
 .qr-form.is-single label { display: none; }
 #app-content .qt-acts .btn-secondary, #app-content .qt-acts .cs-toggle { background: none; color: var(--text-dim); padding: 0 12px; } #app-content .qt-acts :is(.btn-secondary, .cs-toggle):hover, #app-content .qt-acts [open] > summary { background: var(--surface3); color: var(--text); }
-#app-content .qt-acts :is(.btn-primary, .btn-secondary, .cs-toggle, .copy-btn.is-named) { height: var(--ib); min-height: 0; }
+#app-content .qt-acts :is(.btn-primary, .btn-secondary, .cs-toggle) { height: var(--ib); min-height: 0; }
 .qt-opts { position: relative; } .qt-opts .qt-icon { list-style: none; cursor: pointer; } .qt-opts.is-changed .qt-icon::after { content: ''; position: absolute; right: 7px; top: 7px; width: 7px; height: 7px; border-radius: 50%; background: var(--p1); }
 .qr-stage { border: 0 !important; background: none !important; } .qr-placeholder svg { width: 200px; height: 200px; fill: var(--text); opacity: .07; }
 .qr-stage:has(canvas[hidden]) { cursor: default; }
@@ -2326,7 +2321,6 @@ body[data-tool="time"] .dg-row-main { display: grid; grid-template-columns: 200p
 
 @media (max-width: 720px) {
   #app-content .qt-cap { flex-wrap: nowrap; padding: 4px 4px 6px 12px; gap: 4px; } #app-content .qt-cap:has(> .qr-seg) { padding-left: 4px; } #app-content .qt-cap .qr-seg { width: auto; flex: 0 1 auto; min-width: 0; overflow-x: auto; scrollbar-width: none; } #app-content .qt-cap .qr-seg-btn { flex: 0 0 auto; padding: 0 11px; }
-  .copy-btn.is-named { width: 40px; padding: 0; justify-content: center; } .copy-btn.is-named::after, .copy-btn.is-named.copied::after { content: none; }
   #app-content .qt-clear[data-action*="clear"] { width: 40px; padding: 0; font-size: 0; } .qt-clear[data-action*="clear"]::before { content: ''; width: 18px; height: 18px; background: currentColor; -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2' stroke-linecap='round'%3E%3Cpath d='M6 6l12 12M18 6L6 18'/%3E%3C/svg%3E") center/contain no-repeat; mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2' stroke-linecap='round'%3E%3Cpath d='M6 6l12 12M18 6L6 18'/%3E%3C/svg%3E") center/contain no-repeat; }
   #app-content .dg-row { padding: 8px 4px 8px 14px; } #app-content .kv-row { grid-template-columns: minmax(0, 1fr) auto !important; gap: 2px 8px; } #app-content .kv-row .dg-row-label { grid-column: 1; grid-row: 1; font-size: 13px; line-height: 18px; } #app-content .kv-row .dg-value { grid-column: 1; grid-row: 2; } #app-content .kv-row :is(.btn-secondary, .kv-row-actions) { grid-column: 2; grid-row: 1 / 3; align-self: center; }
   body[data-tool="time"] .dg-row-main { display: block; } body[data-tool="time"] .dg-row-label { font-size: 13px !important; line-height: 18px !important; }
@@ -2336,26 +2330,21 @@ body[data-tool="time"] .dg-row-main { display: grid; grid-template-columns: 200p
 
 /* ===== Icon buttons keep their shape: equal sides, never squeezed by neighbours ===== */
 .qt-head { --ib: 40px; } #app-content { --ib: 36px; } #app-content .qt-acts { --ib: 38px; } #app-content :is(.qt-expr, .diff-toolbar) { --ib: 40px; }
-:is(.qt-head, #app-content) :is(.qt-icon, .theme-toggle, .panel-icon-btn, .copy-btn:not(.is-named)) { flex: none; box-sizing: border-box; width: var(--ib); min-width: var(--ib); max-width: var(--ib); height: var(--ib); min-height: var(--ib); padding: 0; display: inline-flex; align-items: center; justify-content: center; }
+:is(.qt-head, #app-content) :is(.qt-icon, .theme-toggle, .panel-icon-btn, .copy-btn) { flex: none; box-sizing: border-box; width: var(--ib); min-width: var(--ib); max-width: var(--ib); height: var(--ib); min-height: var(--ib); padding: 0; display: inline-flex; align-items: center; justify-content: center; }
 :is(button, summary, a, label) > svg { flex: none; }
 .qt-info { flex: none; } .qt-acts { flex: none; } .qt-name { flex: 0 1 auto; min-width: 0; overflow: hidden; text-overflow: ellipsis; }
-#app-content .copy-btn.is-named { flex: none; position: relative; overflow: hidden; }
 @media (max-width: 720px) {
   #app-content, #app-content .qt-acts { --ib: 40px; }
-  #app-content .copy-btn.is-named, #app-content .qt-clear[data-action*="clear"] { flex: none; width: var(--ib); min-width: var(--ib); height: var(--ib); min-height: var(--ib); padding: 0; }
+  #app-content .qt-clear[data-action*="clear"] { flex: none; width: var(--ib); min-width: var(--ib); height: var(--ib); min-height: var(--ib); padding: 0; }
   #app-content .qt-acts :is(.btn-primary, .btn-secondary, .cs-toggle) { height: var(--ib); } #app-content .qt-acts .btn-primary { padding: 0 16px; }
   #app-content .qt-cap .qr-seg-btn { height: 36px; } .qt-info { width: 40px; height: 40px; margin: 0 -8px; }
 }
 @media (max-width: 350px) { #app-content .qt-acts { gap: 0; } #app-content .qt-acts .btn-primary { padding: 0 12px; } #app-content .qt-acts .btn-secondary { padding: 0 6px; } #app-content .qt-cap { padding-left: 6px; } }
-@media (max-width: 400px) { #tab-validate .qt-cap:has(.btn-primary) .qt-name { display: none; } }
 
 /* ===== Motion: every move answers an action, nothing loops ===== */
 @property --sweep { syntax: '<percentage>'; inherits: false; initial-value: 130%; }
 .copy-btn .check-icon { transform: none; } .copy-btn .check-icon * { stroke-dasharray: 1; stroke-dashoffset: 1; } .copy-btn.copied .check-icon * { stroke-dashoffset: 0; }
 .copy-btn .copy-icon, .copy-btn.copied .copy-icon { transform: none; overflow: visible; }
-.copy-btn.is-named svg { display: block !important; } .copy-btn.is-named .check-icon { position: absolute; left: 12px; }
-.copy-btn.is-named::before { content: 'Готово'; position: absolute; left: 36px; opacity: 0; } .copy-btn.is-named.copied::before { opacity: 1; } .copy-btn.is-named.copied::after { content: 'Копировать'; opacity: 0; }
-@media (max-width: 720px) { .copy-btn.is-named::before, .copy-btn.is-named.copied::after { content: none; } .copy-btn.is-named svg { position: absolute !important; left: auto !important; } }
 .qt-ok { display: inline-flex; align-items: center; gap: 8px; font: 500 15px/24px var(--sans); } .qt-ok svg * { stroke-dasharray: 1; }
 .kv-row .btn-secondary.copied { color: var(--ok-text) !important; } .kv-row .btn-secondary[data-action$=".copyRow"].copied::before { -webkit-mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 12.5l4.5 4.5L19 7.5'/%3E%3C/svg%3E"); mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 12.5l4.5 4.5L19 7.5'/%3E%3C/svg%3E"); }
 .qr-eye-off path:last-child { stroke-dasharray: 1; }
@@ -2375,8 +2364,8 @@ body[data-tool="time"] .dg-row-main { display: grid; grid-template-columns: 200p
 .is-switching .is-held { view-transition-name: qt-held; } .is-switching .tip-popup { view-transition-name: qt-hint; } .is-switching #snackbar { view-transition-name: qt-note; }
 .is-switching::view-transition-group(*) { animation: none; }
 ::view-transition-old(qt-held), ::view-transition-old(qt-hint), ::view-transition-old(qt-note) { display: none; } ::view-transition-new(qt-held), ::view-transition-new(qt-hint), ::view-transition-new(qt-note) { animation: none; }
-/* a press is answered also where motion is off */
-:is(.btn-secondary:not(.cs-toggle), .btn-check, .qr-chip, .qr-seg-btn, .qt-icon, .panel-icon-btn, .copy-btn, .qt-row, .qt-pills > button):active:not(:disabled) { opacity: .75; }
+/* a press is answered also where motion is off; not by a check box, a row of a menu or a button that opens one: the tick or the menu is the answer */
+:is(.btn-secondary:not(.cs-toggle), .qr-chip, .qr-seg-btn, .qt-icon, .panel-icon-btn, .copy-btn, .qt-pills > button):active:not(:disabled, summary, .qr-type-more, .qt-sheet *) { opacity: .75; }
 .copy-btn { transition: color 160ms ease, background-color 160ms ease, opacity 160ms ease; } .copy-btn :is(.copy-icon, .check-icon) { transition: opacity 150ms ease; }
 .tip-popup { transition: opacity 125ms var(--flow); } .tip-popup.is-instant { transition: none; }
 /* what only a mouse can call up: on a phone a hover would stay after the tap */
@@ -2394,11 +2383,10 @@ body[data-tool="time"] .dg-row-main { display: grid; grid-template-columns: 200p
   .copy-btn .copy-icon { transition: opacity 120ms ease; } .copy-btn .copy-icon rect[x="9"], .dg-value-btn .copy-icon rect { transition: transform 240ms var(--flow); }
   .copy-btn:active .copy-icon rect[x="9"] { transform: translate(-3.5px, -3.5px); }
   .copy-btn .check-icon * { transition: stroke-dashoffset 0s 150ms; } .copy-btn.copied .check-icon * { transition: stroke-dashoffset 200ms var(--soft); }
-  .copy-btn.is-named::after, .copy-btn.is-named::before { transition: transform 160ms var(--flow), opacity 160ms var(--flow); } .copy-btn.is-named.copied::after, .copy-btn.is-named.copied::before { transition-duration: 200ms; } .copy-btn.is-named::before { transform: translateY(16px); } .copy-btn.is-named.copied::before { transform: none; } .copy-btn.is-named.copied::after { transform: translateY(-16px); }
   .dg-value-btn.copied .check-icon * { animation: qt-draw 200ms var(--soft); }
   :is(.kv-row .btn-secondary, .out-block .block-copy).copied::before { animation: qt-wipe 200ms var(--soft); }
   #app-content :is(.btn-primary, .btn-secondary, .btn-check, .qr-chip, .cs-toggle, .panel-icon-btn), .qt-icon, .qt-head .theme-toggle { transition: background-color 160ms ease, color 160ms ease, opacity 160ms ease, transform 160ms var(--flow); }
-  #app-content :is(.btn-primary, .btn-secondary:not(.cs-toggle), .btn-check, .qr-chip, .panel-icon-btn):not(:disabled, [aria-disabled="true"], .qt-sheet *):active, .qt-icon:active, .qt-head .theme-toggle:active { transform: scale(.97); transition-duration: 100ms; }
+  #app-content :is(.btn-primary, .btn-secondary:not(.cs-toggle), .qr-chip, .panel-icon-btn):not(:disabled, [aria-disabled="true"], summary, .qr-type-more, .qt-sheet *):active, .qt-icon:not(summary):active, .qt-head .theme-toggle:active { transform: scale(.97); transition-duration: 100ms; }
   /* icons that show what they do */
   .qt-knob { transition: transform 240ms var(--flow); } [open] > .qt-icon .qt-knob:nth-of-type(1) { transform: translateX(-7px); } [open] > .qt-icon .qt-knob:nth-of-type(2) { transform: translateX(7px); }
   /* the three dots: a wave under the mouse (see the shell script), upright while the menu is open */
@@ -2428,7 +2416,6 @@ body[data-tool="time"] .dg-row-main { display: grid; grid-template-columns: 200p
 }
 .qt-head.is-open .qt-menu-btn line:nth-child(1) { transform: translateY(4px) rotate(45deg); } .qt-head.is-open .qt-menu-btn line:nth-child(2) { transform: translateY(-4px) rotate(-45deg); }
 .qt-ghost { position: fixed; z-index: 30; margin: 0; overflow: hidden; white-space: pre-wrap; overflow-wrap: anywhere; pointer-events: none; }
-#app-content .copy-btn.is-named.copied { color: var(--ok-text); }
 /* one block of output: the button in the header already copies it */
 .blocks-scroll > .out-block:only-child .block-copy { display: none; }
 
@@ -2462,7 +2449,6 @@ body[data-tool="time"] .dg-row-main { display: grid; grid-template-columns: 200p
 :root { --hover: #282828; --expr: #1e1e1e; } :root[data-theme="light"] { --hover: #f3f3f3; --expr: #ffffff; }
 @media (prefers-color-scheme: light) { :root:not([data-theme="dark"]) { --hover: #f3f3f3; --expr: #ffffff; } }
 #app-content .qt-expr input[type="text"] { background: var(--expr); }
-.copy-btn.is-named { background: var(--pill-on); }
 .qt-row:hover, .qt-row.is-first { background: var(--hover); } .qt-row[aria-current="true"] { background: var(--surface3); }
 .qt-menu-btn line { transform-box: fill-box; transform-origin: center !important; }
 
@@ -2541,7 +2527,10 @@ label[for="ps-response"] { display: none !important; }
   .main > .panel.is-empty:not(.is-bad), #tab-diff:not(.show-result) .diff-result:not(.is-bad) { display: none !important; }
   .qt-tools { -webkit-mask-image: linear-gradient(90deg, transparent, #000 var(--fl, 0px), #000 calc(100% - var(--fr, 0px)), transparent); mask-image: linear-gradient(90deg, transparent, #000 var(--fl, 0px), #000 calc(100% - var(--fr, 0px)), transparent); }
 }
-@media (max-width: 400px) { #tab-validate .qt-cap .qt-acts:has(.btn-primary) { flex: 1; justify-content: flex-start; margin: 0; } #tab-validate .qt-acts .btn-primary { margin-left: auto; } #tab-validate .qt-cap:has(.btn-primary) { padding-left: 4px; } }
+/* Little room: «Очистить» of the JSON check stands in «Ещё», so the header keeps its name and only the buttons used every time. */
+@media (min-width: 351px) and (max-width: 720px) { #app-content .qt-acts { gap: 8px; } }
+#app-content .qt-sheet > .btn-secondary.qt-spare { display: none; }
+@media (max-width: 720px), (min-width: 901px) and (max-width: 980px) { #app-content #tab-validate .qt-acts > .qt-clear[data-action="Validator.clear"] { display: none !important; } #app-content .qt-sheet > .btn-secondary.qt-spare { display: grid; } }
 #app-content :is(#cmp-pane, .blocks-scroll, .dg-results, .kb-output):is(:focus, :focus-visible) { outline: none !important; }
 .ps-options { gap: 16px; padding: 0; } .b64-image-actions:has(> #b64-image-download[aria-disabled="true"]) { display: none !important; }
 .form-scroll textarea:not(.tc-note) { field-sizing: content; height: auto !important; min-height: 76px !important; max-height: 260px !important; }
@@ -2555,7 +2544,7 @@ label[for="ps-response"] { display: none !important; }
 #app-content :is(.cb-wrap, .btn-check) .cb-path { scale: 1 1; stroke: var(--accent-text); stroke-width: 1.8; stroke-dasharray: 0 2; stroke-dashoffset: 0; opacity: 0; }
 #app-content :is(.cb-wrap input:checked ~ svg, .btn-check[aria-pressed="true"] > svg):has(> .cb-path) { background: var(--accent); box-shadow: none; }
 #app-content :is(.cb-wrap input:checked ~ svg, .btn-check[aria-pressed="true"] > svg) > .cb-path { stroke-dasharray: 1 2; opacity: 1; }
-#app-content :is(.cb-wrap, .btn-check):hover svg:has(> .cb-path) { --text-muted: var(--text-dim); }
+#app-content .btn-check[aria-disabled="true"] { opacity: .45; cursor: default; }
 
 /* ===== «Оформление»: a name on the left, the choice on the right ===== */
 #tab-qr .qr-decor-content { display: flex; flex-direction: column; gap: 8px; padding: 4px 0 8px; }
@@ -2648,7 +2637,7 @@ body[data-tool="values"] #app-content .dg-value-btn { align-items: flex-start; }
 #app-content .dg-results .dg-row :is(.btn-secondary, .copy-btn) { opacity: 1; color: var(--text-muted); } #app-content .dg-results .dg-row .btn-secondary:is(:hover, :focus-visible) { color: var(--text); background: none; }
 @media (min-width: 721px) { #app-content .kv-row { grid-template-columns: clamp(150px, 28%, 260px) minmax(0, max-content) auto; justify-content: start; gap: 4px 10px; } #app-content #jp-results .kv-row { grid-template-columns: 42% minmax(0, max-content) auto; } #app-content #tx-text-result .kv-row { grid-template-columns: 50% minmax(0, 1fr); } }
 #app-content .kv-row .btn-secondary[data-action*=".copy"] { width: 24px; min-width: 24px; height: 24px; min-height: 24px; padding: 0; display: inline-flex; align-items: center; justify-content: center; vertical-align: middle; font-size: 0; } #app-content .dg-row-label .btn-secondary { margin: -2px 0 -2px 6px; } .kv-row .btn-secondary[data-action*=".copy"]::before { content: ''; width: 16px; height: 16px; background: currentColor; -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Crect x='9' y='9' width='13' height='13' rx='2'/%3E%3Cpath d='M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1'/%3E%3C/svg%3E") center / 16px no-repeat; mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Crect x='9' y='9' width='13' height='13' rx='2'/%3E%3Cpath d='M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1'/%3E%3C/svg%3E") center / 16px no-repeat; } .kv-row .btn-secondary[data-action*=".copy"].copied::before { -webkit-mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 12.5l4.5 4.5L19 7.5'/%3E%3C/svg%3E"); mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 12.5l4.5 4.5L19 7.5'/%3E%3C/svg%3E"); } @media (max-width: 720px) { #app-content .kv-row .btn-secondary[data-action*=".copy"] { width: 40px; min-width: 40px; height: 36px; } }
-body:not([data-tool="fish"]) .copy-btn.is-named:is(#dg-copy-all, #jp-copy-all, #tx-url-copy)::after, #tab-regex:has(#rx-results .kv-row) #rx-copy::after { content: 'Копировать всё'; } .panel:not(:has(.dg-row ~ .dg-row)) #dg-copy-all { display: none; }
+.panel:not(:has(.dg-row ~ .dg-row)) #dg-copy-all { display: none; }
 body[data-tool="time"] .dg-row-label { white-space: nowrap; }
 
 /* ===== a button that unfolds more looks like a button before the mouse finds it ===== */
@@ -2673,7 +2662,7 @@ body[data-tool="time"] .dg-row-label { white-space: nowrap; }
 @media (max-width: 720px) { #app-content .qt-ink > :is(textarea, pre) { padding: 16px; } #app-content .qt-ink > pre { padding-right: 48px; } #app-content .kv-row :is(.kv-row-head > .btn-secondary, .kv-row-actions) { grid-row: 2 !important; align-self: start !important; margin-top: -6px; } #app-content .kv-row > .rx-groups { grid-column: 1 / -1; grid-row: 3; } #app-content .dg-row-label .btn-secondary[data-action*=".copy"] { height: 28px; min-height: 28px; margin: -5px 0 -5px 2px; } }
 
 @media (max-width: 720px) {
-  #app-content .copy-btn.is-named::after { content: none !important; } #app-content .qt-clear[data-action*="clear"]:not([hidden]) { display: inline-flex; align-items: center; justify-content: center; }
+  #app-content .qt-clear[data-action*="clear"]:not([hidden]) { display: inline-flex; align-items: center; justify-content: center; }
   #app-content .kv-row, #app-content #jp-results .kv-row { grid-template-columns: minmax(0, max-content) auto minmax(0, 1fr) !important; } #app-content .kv-row .dg-value { grid-column: 1 !important; } #app-content .kv-row :is(.kv-row-head > .btn-secondary, .kv-row-actions) { grid-column: 2 !important; } #app-content .kv-row .dg-row-label { grid-column: 1 / -1 !important; }
   #app-content #tx-text-result .kv-row { grid-template-columns: minmax(0, 1fr) !important; }
 }
@@ -2761,7 +2750,6 @@ p.qt-ver { margin: 0; padding: 12px 14px 8px; }
   :is(.qt-pop, .qt-more):not([open]) > :is(.qt-sheet, div) { opacity: 0; }
   @starting-style { html:not([data-still]) :is(.qt-map:not([hidden]), .qt-dim:not([hidden]), .qt-pop[open] > .qt-sheet, .qt-more[open] > div) { opacity: 0; } }
   html:not([data-still]) :is(.custom-select.open:not(.is-quick) .cs-dropdown, .qt-cal.is-in, .qt-color.is-in, .qt-tip:not([hidden])) { animation: qt-fade 160ms ease; }
-  html:not([data-still]) .copy-btn.is-named::before, html:not([data-still]) .copy-btn.is-named::after { transition: opacity 160ms ease; }
   html[data-still] .tip-popup { transition: none; }
   @keyframes qt-fade { from { opacity: 0; } }
 }
@@ -2788,17 +2776,16 @@ html[data-via="key"] :is(.field-details, .qr-decor, .qt-pop, .qt-more)::details-
 .qt-more > div { max-height: calc(100dvh - 80px); overflow-y: auto; overscroll-behavior: contain; }
 /* Hidden checkboxes inside a scrolling area belong to it. Otherwise they stretch the whole page and it gets a second scroll bar. */
 #app-content, .panel-body, .form-scroll, .dg-results, .diff-pane, .field-row, .btn-check, .qr-color { position: relative; }
-/* Two narrow panels side by side: «Очистить» and «Копировать» become icons, as on a phone, so that no button is cut off and the title stays. */
-@media (min-width: 901px) and (max-width: 1140px) {
-  #app-content #tab-validate .qt-cap .copy-btn.is-named, #app-content #tab-validate .qt-cap .qt-clear[data-action*="clear"]:not([hidden]) { display: inline-flex; align-items: center; justify-content: center; flex: none; width: var(--ib); min-width: var(--ib); padding: 0; gap: 0; font-size: 0; }
-  #app-content #tab-validate .qt-cap .copy-btn.is-named::before, #app-content #tab-validate .qt-cap .copy-btn.is-named::after { content: none !important; } #app-content #tab-validate .qt-cap .copy-btn.is-named svg { position: absolute !important; left: auto !important; }
-  #app-content #tab-validate .qt-cap .qt-clear[data-action*="clear"]:not([hidden])::before { content: ''; width: 18px; height: 18px; background: currentColor; -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13M10 11v5M14 11v5'/%3E%3C/svg%3E") center/contain no-repeat; mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13M10 11v5M14 11v5'/%3E%3C/svg%3E") center/contain no-repeat; }
+/* Two narrow panels side by side: «Очистить» of the regex becomes an icon, as on a phone, so that no button is cut off and the title stays. */
+@media (min-width: 901px) and (max-width: 980px) {
+  #app-content #tab-regex .qt-cap .qt-clear[data-action*="clear"]:not([hidden]) { display: inline-flex; align-items: center; justify-content: center; flex: none; width: var(--ib); min-width: var(--ib); padding: 0; gap: 0; font-size: 0; }
+  #app-content #tab-regex .qt-cap .qt-clear[data-action*="clear"]:not([hidden])::before { content: ''; width: 18px; height: 18px; background: currentColor; -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13M10 11v5M14 11v5'/%3E%3C/svg%3E") center/contain no-repeat; mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13M10 11v5M14 11v5'/%3E%3C/svg%3E") center/contain no-repeat; }
 }
-@media (min-width: 901px) and (max-width: 960px) {
-  #app-content .tab-content .qt-cap .copy-btn.is-named, #app-content .tab-content .qt-cap .qt-clear[data-action*="clear"]:not([hidden]) { display: inline-flex; align-items: center; justify-content: center; flex: none; width: var(--ib); min-width: var(--ib); padding: 0; gap: 0; font-size: 0; }
-  #app-content .tab-content .qt-cap .copy-btn.is-named::before, #app-content .tab-content .qt-cap .copy-btn.is-named::after { content: none !important; } #app-content .tab-content .qt-cap .copy-btn.is-named svg { position: absolute !important; left: auto !important; }
-  #app-content .tab-content .qt-cap .qt-clear[data-action*="clear"]:not([hidden])::before { content: ''; width: 18px; height: 18px; background: currentColor; -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13M10 11v5M14 11v5'/%3E%3C/svg%3E") center/contain no-repeat; mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13M10 11v5M14 11v5'/%3E%3C/svg%3E") center/contain no-repeat; }
-}
+
+/* An icon has no ground, a button with a word has one. */
+@media (max-width: 720px) { #app-content .qt-cap .qt-acts > .btn-secondary.qt-clear[data-action*="clear"]:not(:hover) { background: none; color: var(--text-dim); } }
+@media (min-width: 901px) and (max-width: 980px) { #app-content #tab-regex .qt-cap .qt-acts > .btn-secondary.qt-clear[data-action*="clear"]:not(:hover) { background: none; color: var(--text-dim); } }
+body[data-tool="values"] #app-content .qt-cap .qt-acts > .btn-secondary.qt-clear[data-action="DataGen.clear"]:not(:hover) { background: none; color: var(--text-dim); }
 
 /* ===== The cross of the search: always there while the search is open ===== */
 .qt-head.is-find .qt-find .qt-x { display: flex; color: var(--text-dim); } .qt-head.is-find .qt-find kbd { display: none; }
@@ -7467,7 +7454,7 @@ body[data-tool="values"] #app-content .qt-cap .qt-clear[data-action="DataGen.cle
             }
 
             if (unescapeHint) {
-                made.appendChild(noteBlock('ℹ Похоже на экранированный JSON — нажмите «Убрать экранирование», чтобы получить чистый JSON', 'var(--info-text)'));
+                made.appendChild(noteBlock('ℹ Похоже на экранированный JSON — снимите галочку «Экранировать» в «Ещё», чтобы получить чистый JSON', 'var(--info-text)'));
             }
 
             keepSame(vResult, made);
@@ -7495,7 +7482,7 @@ body[data-tool="values"] #app-content .qt-cap .qt-clear[data-action="DataGen.cle
             hideError();
             const raw = vInput.value.trim();
             if (!raw) return;
-            try { JSON.parse(raw); } catch (e) { showError('Ошибка: ' + e.message); return; }
+            try { JSON.parse(raw); } catch (e) { validate(event, dataset); showError('Ошибка: ' + e.message); return; }   // the answer names the place, also when a note stood there
             vInput.value = reprintJson(raw, '  ', true);   // whitespace only: numbers, key order, duplicate keys stay
         }
 
@@ -7541,7 +7528,66 @@ body[data-tool="values"] #app-content .qt-cap .qt-clear[data-action="DataGen.cle
             if (!raw) { showError('Вставьте JSON, который нужно экранировать'); return; }
             vInput.value = escapeText(raw);
             vInput.dispatchEvent(Object.assign(new Event('input', { bubbles: true }), { answered: true }));   // autosave via the root debounced listener
-            vResult.replaceChildren(noteBlock('ℹ Экранирование добавлено\n" → \\"   перенос строки → \\r\\n\nСнять: «Убрать экранирование»','var(--info-text)'));
+            vResult.replaceChildren(noteBlock('ℹ Экранирование добавлено\n" → \\"   перенос строки → \\r\\n\nВернуть: снимите галочку в «Ещё»','var(--info-text)'));
+        }
+
+        // ----- «Ещё»: two ticks that show how the text is written now -----
+        // {from, to}: the text before a tick was set, so that taking the tick off gives the same text back.
+        let packed = null, wrapped = null;
+        const PUT_BACK = { backslash: escapeText, string: text => JSON.stringify(text) };   // layers that can be added again around rewritten JSON
+        const isJson = text => { try { JSON.parse(text); return true; } catch (e) { return false; } };
+
+        // line / escaped: how the text is written; canLine / canEscape: whether the tick can be changed, why: the reason when it cannot.
+        // inner: the JSON inside the escaping, back: puts the escaping around it again, extra: what else unescape() would clean.
+        let seen = null;
+        function look() {
+            if (!seen || seen.text !== vInput.value || seen.wrapped !== wrapped) seen = { text: vInput.value, wrapped, now: study() };
+            return seen.now;
+        }
+        function study() {
+            const raw = vInput.value.trim();
+            if (!raw) return { line: false, escaped: false, canLine: false, canEscape: false, extra: '', why: '' };
+            const own = !!wrapped && wrapped.to === vInput.value, r = unescapeJson(raw), clean = /^[\[{]/.test(r.output);
+            const escaped = own || (clean && r.steps.some(step => step !== 'extract' && step !== 'junk'));
+            let inner = raw, back = text => text;
+            if (own) { inner = wrapped.from.trim(); back = escapeText; }
+            else if (escaped) {
+                const p = peel(raw, true), again = p.ok && p.steps.every(step => PUT_BACK[step]);
+                inner = again ? p.text : null;
+                back = text => p.steps.reduceRight((out, step) => PUT_BACK[step](out), text);
+            }
+            const json = inner !== null && isJson(inner);
+            const flat = json ? reprintJson(inner, '', true) : '', tall = json ? reprintJson(inner, '  ', true) : '';
+            const canLine = flat !== tall, canEscape = escaped || escapeText(raw) !== raw;
+            const extra = escaped || !clean || !r.changed ? '' : r.nested || r.decoded ? 'Убрать экранирование внутри строк'
+                : /^[\[{]/.test(raw) ? '' : r.steps.includes('extract') ? 'Достать JSON из текста' : 'Убрать невидимые символы';
+            const why = canLine ? '' : !canEscape ? 'Здесь нечего менять' : inner === null ? 'Чтобы собрать в одну строку, сначала уберите экранирование'
+                : json ? '' : 'В одну строку собирается только JSON без ошибок';
+            return { line: canLine && !inner.includes('\n'), escaped, canLine, canEscape, extra, why, own, inner, back, flat, tall };
+        }
+
+        function put(text) {
+            vInput.value = text;
+            vInput.dispatchEvent(Object.assign(new Event('input', { bubbles: true }), { answered: true }));   // autosave via the root debounced listener
+        }
+
+        function turnLine() {
+            const now = look();
+            if (!now.canLine) return;
+            hideError();
+            const next = !now.line ? now.flat : packed && packed.to === now.inner ? packed.from : now.tall, text = now.back(next);
+            if (!now.line) packed = { from: now.inner, to: next };
+            if (now.own) wrapped = { from: next, to: text };
+            put(text);
+            if (now.escaped && !now.own) validate();   // the place of the error has moved
+        }
+
+        function turnEscape() {
+            const now = look(), from = vInput.value;
+            if (!now.canEscape) return;
+            if (now.own) { hideError(); put(wrapped.from); validate(); }
+            else if (now.escaped) unescape();
+            else { wrapped = { from, to: escapeText(from.trim()) }; escape(); }
         }
 
         function clear(event, dataset) {
@@ -7572,7 +7618,7 @@ body[data-tool="values"] #app-content .qt-cap .qt-clear[data-action="DataGen.cle
             if (e.ctrlKey && e.key === 'Enter') { e.preventDefault(); validate(e, {}); }
         });
 
-        return { validate, format, minify, unescape, escape, clear, copyInput, copyReport, jumpToError, locateError, captureUndo, findDuplicateKeys, unescapeJson, escapeText };
+        return { validate, format, minify, unescape, escape, look, turnLine, turnEscape, clear, copyInput, copyReport, jumpToError, locateError, captureUndo, findDuplicateKeys, unescapeJson, escapeText };
     })();
 
     // --- DataCore: dependency-free synthetic data and date conversions ---
@@ -16481,6 +16527,8 @@ body[data-tool="values"] #app-content .qt-cap .qt-clear[data-action="DataGen.cle
             minify:    Validator.minify,
             unescape:  Validator.unescape,
             escape:    Validator.escape,
+            turnLine:  Validator.turnLine,
+            turnEscape: Validator.turnEscape,
             clear:     Validator.clear,
             copyInput: Validator.copyInput,
             copyReport: Validator.copyReport,
@@ -16852,6 +16900,8 @@ const MENU = [
     info: svg('<circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 8h.01"/>'),
     opts: svg('<path d="M4 8h16M4 16h16"/><circle class="qt-knob" cx="16" cy="8" r="2.6" fill="currentColor" stroke="none"/><circle class="qt-knob" cx="8" cy="16" r="2.6" fill="currentColor" stroke="none"/>'),
     swap: svg('<path d="M7 4L3 8l4 4M3 8h14M17 12l4 4-4 4M21 16H7"/>'),
+    trash: svg('<path d="M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13M10 11v5M14 11v5"/>', 18),
+    wipe: svg('<path d="M7 21l-4.3-4.3c-1-1-1-2.5 0-3.4l9.6-9.6c1-1 2.5-1 3.4 0l5.6 5.6c1 1 1 2.5 0 3.4L13 21M22 21H7M5 11l9 9"/>', 18),
   };
 
   // Explanations live here instead of on the page.
@@ -16882,7 +16932,7 @@ const MENU = [
     return h;
   }
   const clear = (action, filled) => { const b = button('Очистить', action, 'btn-secondary qt-clear'); if (filled) b.qtFilled = filled; return b; };
-  const named = b => { b.classList.add('is-named'); delete b.dataset.tip; return b; };
+  const needs = (b, filled) => { b.classList.add('qt-clear'); b.qtFilled = filled; return b; };   // no text, no button
   const shelve = (root, ...sel) => sel.forEach(s => vault(root).append(...$$(s, root).filter(n => !n.closest('.qt-vault'))));
 
   const HINT = {
@@ -16917,24 +16967,29 @@ const MENU = [
 
   { const r = T('schema'), [a, b] = panels(r); live(r);
     const short = $('.buttons .btn-secondary:not([data-action$=".clear"])', r); short.textContent = 'Краткий пример'; short.classList.add('qt-clear'); short.qtFilled = () => !!$('#s-input').value.trim(); short.dataset.tip = 'Тот же JSON, но в списках по одному элементу';
-    cap(a, 'Пример JSON', null, short, clear('Schema.clear')); cap(b, 'Схема', null, options($$('.schema-options-row > :not(.options-label)', r)), named(A(b, 'Schema.copyOutput'))); shelve(r, '.buttons', '.schema-options-row'); }
+    cap(a, 'Пример JSON', null, short, clear('Schema.clear')); cap(b, 'Схема', null, options($$('.schema-options-row > :not(.options-label)', r)), A(b, 'Schema.copyOutput')); shelve(r, '.buttons', '.schema-options-row'); }
   { const r = T('validate'), [a, b] = panels(r); live(r);
-    cap(a, 'JSON', null, clear('Validator.clear'), more('Ещё', [button('Сжать в одну строку', 'Validator.minify'), button('Убрать экранирование', 'Validator.unescape'), button('Экранировать', 'Validator.escape')]), named(A(a, 'Validator.copyInput')), button('Форматировать', 'Validator.format', 'btn-primary'));
+    // The ticks show how the text is written now, so they are read again each time the menu opens and after every change.
+    const tick = (text, action) => { const t = button('', action, 'btn-check cb-wrap'); t.append($('#s-compact ~ svg').cloneNode(true), el('span', '', text)); t.setAttribute('aria-pressed', 'false'); return t; };
+    const line = tick('В одну строку', 'Validator.turnLine'), esc = tick('Экранировать', 'Validator.turnEscape'), extra = button(ICON.wipe + '<span></span>', 'Validator.unescape', 'btn-secondary qt-do'), why = el('small', 'qt-why'), wipe = button(ICON.trash + '<span>Очистить</span>', 'Validator.clear', 'btn-secondary qt-do qt-spare'), menu = more('Ещё', [line, esc, extra, why, wipe]); wipe.addEventListener('click', () => { menu.open = false; });
+    const read = () => { const now = Validator.look(); [[line, now.line, now.canLine], [esc, now.escaped, now.canEscape]].forEach(([t, on, can]) => { t.setAttribute('aria-pressed', String(on)); t.setAttribute('aria-disabled', String(!can)); }); extra.lastChild.textContent = now.extra; extra.hidden = !now.extra; why.textContent = now.why; why.hidden = !now.why; };
+    const given = () => !!$('#v-input').value.trim(); $('summary', menu).addEventListener('click', () => { if (!menu.open) read(); }); $('#v-input').addEventListener('input', () => { if (menu.open && given()) read(); else menu.open = false; });
+    cap(a, 'JSON', null, clear('Validator.clear'), needs(menu, given), A(a, 'Validator.copyInput'), needs(button('Форматировать', 'Validator.format', 'btn-primary'), given));
     cap(b, 'Результат'); shelve(r, '.buttons', '[data-action="Validator.copyReport"]'); }
   { const r = T('testcase'), F = id => $('#' + id, r).closest('.form-group'), [a, b] = panels(r), scroll = $('.form-scroll', r), extra = $('#tc-extra'), compact = $('#tc-compact').closest('.btn-check');
-    cap(a, 'Исходные данные', null, clear('TestCase.clear')); cap(b, 'Тест-кейс', null, options([compact]), named(A(b, 'TestCase.copyAll')));
+    cap(a, 'Исходные данные', null, clear('TestCase.clear')); cap(b, 'Тест-кейс', null, options([compact]), A(b, 'TestCase.copyAll'));
     const curl = F('tc-curl'); $('label', curl).textContent = 'cURL'; $('label', F('tc-response')).textContent = 'Ответ, JSON'; $('label', F('tc-status')).textContent = 'Статус-код'; $('label', F('tc-headers')).textContent = 'Заголовки'; $('label', F('tc-url')).textContent = 'Метод и адрес'; $('label', F('tc-body')).textContent = 'Тело';
     const req = fold('Запрос', 'Если вставить cURL, эти поля заполнятся сами', [F('tc-url'), F('tc-headers'), F('tc-body')]);
     shelve(r, '#tc-import', '.buttons'); scroll.prepend(curl, F('tc-response'), F('tc-status'), req); $('summary', extra).firstChild.textContent = 'Переменные и примечания '; }
   { const r = T('pmscript'), F = id => $('#' + id, r).closest('.form-group'), [a, b] = panels(r), scroll = $('.form-scroll', r), flags = $$('.options-group .btn-check', r);
-    cap(a, 'Ответ', null, clear('Postman.clear')); cap(b, 'Скрипт', null, options([...flags, $('#ps-depth-wrap')]), named(A(b, 'Postman.copyFull')));
+    cap(a, 'Ответ', null, clear('Postman.clear')); cap(b, 'Скрипт', null, options([...flags, $('#ps-depth-wrap')]), A(b, 'Postman.copyFull'));
     $('.ps-options', r).prepend(F('ps-response'), F('ps-status')); $('label', F('ps-response')).textContent = 'JSON'; $('label', F('ps-status')).textContent = 'Статус-код';
     $('#ps-fields').closest('.form-group').classList.add('qt-found');
     const q = fold('Параметры из ссылки', 'Скрипт проверит, что ответ содержит значения из ссылки', [F('ps-url'), F('ps-query-fields')]), m = fold('Массивы', 'Найти элемент в списке и проверить его поле или собрать значения в переменную', [F('ps-filters'), F('ps-collectors')]);
     scroll.append(q, m); $('label', F('ps-url')).textContent = 'Ссылка'; $('label', F('ps-query-fields')).textContent = 'Параметры'; $('label', F('ps-filters')).textContent = 'Найти элемент и проверить'; $('label', F('ps-collectors')).textContent = 'Собрать значения в переменную';
     $$('.separated', m).forEach(x => x.classList.remove('separated')); shelve(r, '.buttons', '.options-group'); }
   { const r = T('jwt'), [a, b] = panels(r), main = $('#jwt-convert'), box = $('.jwt-fields', r);
-    cap(a, 'Токен', null, clear('JWT.clear'), named(A(a, 'JWT.copyToken'))); cap(b, 'Содержимое', null, main); shelve(r, '.buttons');
+    cap(a, 'Токен', null, clear('JWT.clear'), A(a, 'JWT.copyToken')); cap(b, 'Содержимое', null, main); shelve(r, '.buttons');
     $('label[for="jwt-header"]').textContent = 'Header'; $('label[for="jwt-payload"]').textContent = 'Payload'; $('label[for="jwt-secret"]').textContent = 'Секрет HS256';
     box.append(fold('Подпись', 'Введите секрет, и страница скажет, верна ли подпись. Чтобы собрать свой токен, измените Payload и нажмите «Собрать токен». Секрет не сохраняется', [$('label[for="jwt-secret"]'), $('.secret-field', r)])); shelve(r, '#jwt-signature-label', '#jwt-sig-block'); $('.jwt-fields .field-details > summary > .qt-info', r).before(el('span', 'qt-unsigned', 'не проверялась'));
     const t = $('#jwt-input'), ink = el('div', 'qt-ink'), pre = el('pre'); t.before(ink); ink.append(pre, t);
@@ -16943,36 +16998,36 @@ const MENU = [
     const sync = () => { main.classList.toggle('qt-live', !/Собрать/.test(main.textContent)); }; new MutationObserver(sync).observe(main, { childList: true, subtree: true, characterData: true }); sync();
   }
   { const r = T('b64'), [a, b, c, d] = panels(r); live(r);
-    cap(a, '', null, clear('Base64.clear', () => !!($('#b64-text').value || $('#b64-encoded').value)), named(A(a, 'Base64.copyText'))); cap(b, 'Base64', 'Сюда можно вставить и сертификат: PKCS#7 или DER', clear('Base64.clear', () => !!($('#b64-text').value || $('#b64-encoded').value)), options([$('#b64-urlsafe').closest('.btn-check')]), named(A(b, 'Base64.copyEncoded')));
-    const size = $('#b64-image-size'); cap(c, '', null, size, clear('Base64.clearImage', () => !$('#b64-preview').hidden || !!$('#b64-image-encoded').value)); cap(d, 'Base64', null, clear('Base64.clearImage', () => !$('#b64-preview').hidden || !!$('#b64-image-encoded').value), $('.b64-output-format', r), named(A(d, 'Base64.copyImageEncoded')));
+    cap(a, '', null, clear('Base64.clear', () => !!($('#b64-text').value || $('#b64-encoded').value)), A(a, 'Base64.copyText')); cap(b, 'Base64', 'Сюда можно вставить и сертификат: PKCS#7 или DER', clear('Base64.clear', () => !!($('#b64-text').value || $('#b64-encoded').value)), options([$('#b64-urlsafe').closest('.btn-check')]), A(b, 'Base64.copyEncoded'));
+    const size = $('#b64-image-size'); cap(c, '', null, size, clear('Base64.clearImage', () => !$('#b64-preview').hidden || !!$('#b64-image-encoded').value)); cap(d, 'Base64', null, clear('Base64.clearImage', () => !$('#b64-preview').hidden || !!$('#b64-image-encoded').value), $('.b64-output-format', r), A(d, 'Base64.copyImageEncoded'));
     $('#b64-image-meta').before($('#b64-image-error')); shelve(r, '.buttons', '#b64-image-state', '#b64-image-format-title', '.tool-note', '.b64-image-actions > .btn-secondary[data-action="Base64.pickImage"]'); }
   { const r = T('diff'), ed = $('.diff-edit', r), [a, b] = panels(ed), swap = A(ed, 'Compare.swap'); swap.className = 'qt-icon'; swap.innerHTML = ICON.swap; swap.dataset.tip = 'Поменять местами'; swap.setAttribute('aria-label', 'Поменять местами');
-    cap(a, 'Было', null, swap); cap(b, 'Стало', null, clear('Compare.clear'), options($$('.diff-options .btn-check', ed))); shelve(r, '.diff-options', '.diff-edit > .buttons', '[data-action="Compare.edit"]'); $('.diff-toolbar', r).prepend(el('span', 'qt-name', 'Отличия')); named(A(r, 'Compare.copyDiff')); }
-  { const r = T('qr'), [a, b, c, d] = panels(r), copy = named(A(b, 'QR.copyImage')), png = A(b, 'QR.downloadPng'), vec = A(b, 'QR.downloadSvg'), cam = $('#qr-camera-btn');
+    cap(a, 'Было', null, needs(swap, () => !!($('#cmp-a').value || $('#cmp-b').value))); cap(b, 'Стало', null, clear('Compare.clear'), options($$('.diff-options .btn-check', ed))); shelve(r, '.diff-options', '.diff-edit > .buttons', '[data-action="Compare.edit"]'); $('.diff-toolbar', r).prepend(el('span', 'qt-name', 'Отличия')); A(r, 'Compare.copyDiff'); }
+  { const r = T('qr'), [a, b, c, d] = panels(r), copy = A(b, 'QR.copyImage'), png = A(b, 'QR.downloadPng'), vec = A(b, 'QR.downloadSvg'), cam = $('#qr-camera-btn');
     [[png, 'PNG'], [vec, 'SVG']].forEach(([x, n]) => { x.className = 'btn-secondary qr-export'; x.innerHTML = n; delete x.dataset.tip; });
     const save = more('Скачать', [png, vec]); save.classList.add('qr-save');
-    cap(a, '', () => $('#qr-hint').textContent.replace(/\s*Вмещается.*$/, '') || 'Код обновляется сразу', clear('QR.clear')); cap(b, 'Результат', null, save, copy); cap(c, '', null, clear('QR.clearDecode', () => !$('#qr-src-canvas').hidden), cam); cap(d, 'Результат', null, named(A(d, 'QR.copyDecoded'))); $('.copy-btn', d).classList.add('qr-read');
+    cap(a, '', () => $('#qr-hint').textContent.replace(/\s*Вмещается.*$/, '') || 'Код обновляется сразу', clear('QR.clear')); cap(b, 'Результат', null, save, copy); cap(c, '', null, clear('QR.clearDecode', () => !$('#qr-src-canvas').hidden), cam); cap(d, 'Результат', null, A(d, 'QR.copyDecoded')); $('.copy-btn', d).classList.add('qr-read');
     const tech = el('div', 'qr-options'); tech.append($('#qr-ecc-wrap'), $('#qr-size-wrap'), $('#qr-margin-wrap')); $('.qr-decor-content', r).append($('.qr-options', r), tech);
    
     shelve(r, '#qr-hint', '#qr-meta', '#qr-payload-block', '#qr-result-meta', '.qr-caption-head .qr-counter', '.buttons', '.qr-drop-formats', '#qr-result-actions'); $('.qr-drop-sub', r).textContent = 'перетащите или выберите файл'; $('#qr-placeholder').innerHTML = '<svg viewBox="0 0 21 21" aria-hidden="true"><path d="M0 0h7v7H0zM1 1v5h5V1zM2 2h3v3H2zM14 0h7v7h-7zM15 1v5h5V1zM16 2h3v3h-3zM0 14h7v7H0zM1 15v5h5v-5zM2 16h3v3H2zM9 1h2v2H9zM11 4h2v3h-2zM9 9h3v2H9zM1 9h3v2H1zM14 9h2v3h-2zM18 10h3v2h-3zM9 14h2v3H9zM13 14h3v2h-3zM18 15h2v2h-2zM12 18h3v3h-3zM17 19h4v2h-4z" fill-rule="evenodd"/></svg>'; }
   { const r = T('data'), [a, b] = panels(r), gen = $('#dg-generate'), date = $('#dg-date-input'), now = button('Сейчас', 'DataGen.now');
     const typed = () => !!$('#dg-results .dg-row') || $$('input:is([type="number"], [type="text"])', a).some(i => i.value !== i.defaultValue && !i.closest('[hidden]'));
-    cap(a, 'Дата или Unix-время', null, clear('DataGen.clear', typed), now).firstChild.classList.add('qt-time'); $('.qt-cap', a).prepend(el('span', 'qt-name qt-fish', 'Какой текст')); cap(b, 'Результат', null, $('#dg-download'), named($('#dg-copy-all')), gen); now.className = 'btn-secondary qt-time';
+    cap(a, 'Дата или Unix-время', null, clear('DataGen.clear', typed), now).firstChild.classList.add('qt-time'); $('.qt-cap', a).prepend(el('span', 'qt-name qt-fish', 'Какой текст')); cap(b, 'Результат', null, $('#dg-download'), $('#dg-copy-all'), gen); now.className = 'btn-secondary qt-time';
     const u = $('[data-dg-options="uuid"]', r); u.append(fold('Вид UUID', null, $$(':scope > .tool-field', u)));
     const d = $('[data-dg-options="date"]', r), fs = $$(':scope > .tool-field', d); d.append(fold('Форматы', null, [fs[1], fs[3]])); $('label', fs[1]).textContent = 'Что введено'; $('label', fs[3]).textContent = 'Свой формат результата'; shelve(r, '.dg-actions', '#dg-clear', '#dg-date-now', 'label[for="dg-date-input"]'); $('label[for="dg-count"]').textContent = 'Сколько'; $('#dg-date-zone-title').textContent = 'Часовой пояс';
     date.placeholder = '1767225600 или 2026-10-18T12:30'; const again = () => { if (gen.textContent !== 'Обновить') gen.textContent = 'Обновить'; }; new MutationObserver(again).observe(gen, { childList: true }); again(); }
   { const r = T('jsonpath'), [a, b] = panels(r), bar = $('.jp-toolbar', r); live(r); bar.classList.add('qt-expr');
     bar.append(hint(rows([['$.items[0].id', 'поле первого элемента'], ['$.items[*].id', 'поле всех элементов'], ['$..id', 'все id на любой глубине'], ['$.items[-1]', 'последний элемент'], ['$.items[0:3]', 'первые три'], ['$.items[?(@.price > 100)]', 'по условию']])));
-    cap(a, 'JSON', null, clear('JsonPath.clear')); cap(b, 'Найдено', null, named($('#jp-copy-all'))); shelve(r, '.buttons', '.jp-toolbar .tool-note', '.jp-toolbar .options-label'); }
+    cap(a, 'JSON', null, clear('JsonPath.clear')); cap(b, 'Найдено', null, $('#jp-copy-all')); shelve(r, '.buttons', '.jp-toolbar .tool-note', '.jp-toolbar .options-label'); }
   { const r = T('text'), [a, b, c, d] = panels(r), wash = A(r, 'TextTools.cleanText'); live(r); wash.textContent = 'Убрать невидимые'; wash.classList.add('qt-clear'); wash.qtFilled = () => /Особые символы/.test($('#tx-text-result').textContent);
-    cap(a, 'Ссылка', null, clear('TextTools.clear', () => !!$('#tx-url-main textarea').value)); cap(b, 'Части ссылки', null, named($('#tx-url-copy')));
+    cap(a, 'Ссылка', null, clear('TextTools.clear', () => !!$('#tx-url-main textarea').value)); cap(b, 'Части ссылки', null, $('#tx-url-copy'));
     cap(c, 'Текст', null, clear('TextTools.clear', () => !!$('#tx-text-main textarea').value));
     cap(d, 'Что внутри', 'Символы и байты, а ещё то, чего не видно: неразрывные пробелы, символы нулевой ширины, кириллица вместо латиницы', wash); shelve(r, '.buttons', '.tool-toolbar'); }
   { const r = T('layout'), [a, b, c, d] = panels(r), whole = A(r, 'Layout.convertAll'); live(r); whole.textContent = 'Перевести всё'; whole.classList.add('qt-clear'); whole.qtFilled = () => !!$('#kb-layout-main textarea').value;
-    cap(a, '', null, clear('Layout.clear', () => !!$('#kb-layout-main textarea').value)); cap(b, 'Результат', 'Каждое слово исправляется отдельно. Если какое-то исправилось зря, щёлкните по нему', whole, named($('#kb-copy')));
-    cap(c, '', null, clear('Layout.clear', () => !!$('#kb-translit-main textarea').value)); $('#kb-system-field').hidden = false; cap(d, 'Латиница', null, $('#kb-system-wrap'), named($('#kb-latin-copy'))); shelve(r, '.buttons', '.tool-note', '#kb-system-field'); }
+    cap(a, '', null, clear('Layout.clear', () => !!$('#kb-layout-main textarea').value)); cap(b, 'Результат', 'Каждое слово исправляется отдельно. Если какое-то исправилось зря, щёлкните по нему', whole, $('#kb-copy'));
+    cap(c, '', null, clear('Layout.clear', () => !!$('#kb-translit-main textarea').value)); $('#kb-system-field').hidden = false; cap(d, 'Латиница', null, $('#kb-system-wrap'), $('#kb-latin-copy')); shelve(r, '.buttons', '.tool-note', '#kb-system-field'); }
   { const r = T('regex'), [a, b] = panels(r), line = $('.rx-bar', r); live(r); line.classList.add('qt-expr');
-    cap(a, '', null, clear('Regex.clear')); cap(b, 'Результат', null, named($('#rx-copy')));
+    cap(a, '', null, clear('Regex.clear')); cap(b, 'Результат', null, $('#rx-copy'));
     $('#rx-help summary').firstChild.textContent = 'Шпаргалка '; line.append($('#rx-replace-field'), $('#rx-preset-wrap'), $('#rx-help'), options($$('.rx-flags .btn-check', r))); shelve(r, '.buttons', '.rx-flags', '.tool-note', '.rx-bar .options-label', '#rx-copy-pattern'); }
 
   // Results keep the facts and drop the commentary.
@@ -17057,7 +17112,7 @@ const MENU = [
   };
   window.addEventListener('scroll', follow, true); window.addEventListener('resize', follow);
   // Where the word is left out for want of room, the hint says it.
-  document.addEventListener('pointerover', e => { const b = e.target.closest?.('.qt-cap :is(.copy-btn.is-named, .qt-clear[data-action*="clear"])'); if (!b || b.contains(e.relatedTarget)) return; if (b.offsetWidth <= 44) b.dataset.tip = b.matches('.copy-btn') ? 'Копировать' : b.textContent.trim(); else delete b.dataset.tip; }, true);
+  document.addEventListener('pointerover', e => { const b = e.target.closest?.('.qt-cap .qt-clear[data-action*="clear"]'); if (!b || b.contains(e.relatedTarget)) return; if (b.offsetWidth <= 44) b.dataset.tip = b.textContent.trim(); else delete b.dataset.tip; }, true);
   // A scroll bar never moves what it scrolls. Where there is a margin, the bar stands in it (--bar, polish.css).
   // A list that fills its whole panel keeps the width of its rows, and the bar lies over their empty right edge (--eat).
   { const probe = el('div'); probe.style.cssText = 'position:fixed;visibility:hidden;width:60px;height:60px;overflow-y:auto;scrollbar-gutter:stable'; document.body.append(probe); document.documentElement.style.setProperty('--bar', probe.offsetWidth - probe.clientWidth + 'px'); probe.remove();
@@ -17571,13 +17626,13 @@ const MENU = [
     const jump = { id, pos: at.position }, prev = text.slice(0, at.position).trimEnd().slice(-1), bad = text[at.position];
     if (!/^\s*[[{"\d\-tfn]/.test(text)) return { title: 'Это не JSON', text: 'JSON начинается со скобки { или [' };
     if (at.position >= text.trimEnd().length) return { title: 'JSON обрывается', text: 'Не хватает закрывающей скобки или кавычки', spot: spot(text, text.trimEnd().length), jump };
-    const why = prev === ',' && /[}\]]/.test(bad) ? 'Лишняя запятая перед скобкой' : prev === ',' && bad === ',' ? 'Две запятые подряд' : bad === "'" ? 'Нужны двойные кавычки' : bad === '\\' ? 'Лишние знаки \\ перед кавычками. Их уберёт «Ещё» → «Убрать экранирование»' : at.expected === ':' ? 'Не хватает двоеточия после имени поля' : at.expected === 'end' ? 'JSON уже закончился, дальше лишний текст' : at.expected === ',' && /["{[\d\-tfn]/.test(bad) ? 'Не хватает запятой' : '';
+    const why = prev === ',' && /[}\]]/.test(bad) ? 'Лишняя запятая перед скобкой' : prev === ',' && bad === ',' ? 'Две запятые подряд' : bad === "'" ? 'Нужны двойные кавычки' : bad === '\\' ? 'Лишние знаки \\ перед кавычками' : at.expected === ':' ? 'Не хватает двоеточия после имени поля' : at.expected === 'end' ? 'JSON уже закончился, дальше лишний текст' : at.expected === ',' && /["{[\d\-tfn]/.test(bad) ? 'Не хватает запятой' : '';
     return { title: `Ошибка: строка ${at.line}, столбец ${at.column}`, text: why, spot: spot(text, at.position), jump };
   }
   const plain = t => { const [title, ...rest] = t.replace(/\.$/, '').split(/\. (?=[А-Я])/); return { title, text: rest.join('. ') }; };
 
   const TOOL = {
-    validate: () => val('v-input').trim() && $('#v-result pre[style*="--danger"]') && json('v-input'),
+    validate: () => { const p = val('v-input').trim() && $('#v-result pre[style*="--danger"]') && json('v-input'); return p && Object.assign(p, { fix: Validator.look().escaped }); },
     schema: t => val('s-input').trim() && t && (json('s-input') || plain(t)),
     testcase: t => t && (val('tc-response').trim() && json('tc-response') || plain(t)),
     pmscript: t => t && (val('ps-response').trim() && json('ps-response') || plain(t)),
@@ -17601,6 +17656,7 @@ const MENU = [
     let box = $(':scope > .qt-bad', panel); if (!box) { box = el('div', 'qt-bad'); box.setAttribute('role', 'alert'); panel.append(box); } box.classList.toggle('is-ask', /^(Введите|Укажите|Выберите)[ ,]/.test(p.title));
     const key = JSON.stringify(p); if (box.dataset.key === key) return; box.dataset.key = key; box.replaceChildren(el('strong', '', p.title)); if (p.text) box.append(el('p', '', p.text));
     if (p.spot) { const c = el('code'), i = p.spot.n && el('i', '', p.spot.n); c.append(...[i, p.spot.before, el('mark', '', p.spot.bad), p.spot.after].filter(Boolean)); box.append(c); }
+    if (p.fix) { const b = el('button', 'btn-secondary', 'Убрать экранирование'); b.type = 'button'; b.dataset.action = 'Validator.unescape'; box.append(b); }
     if (p.jump) { const b = el('button', 'btn-secondary', 'Показать в тексте'); b.type = 'button'; b.addEventListener('click', () => { const f = document.getElementById(p.jump.id), to = Math.min(p.jump.pos, f.value.length); f.focus(); f.setSelectionRange(to >= f.value.length ? to - 1 : to, to + 1); f.scrollTop = Math.max(0, (f.value.slice(0, to).split('\n').length - 1) * (parseFloat(getComputedStyle(f).lineHeight) || 22) - f.clientHeight / 3); }); box.append(b); }
   }
   // The error is gone, the answer to the new text is still being worked out. The answer from before the error is not shown
@@ -17622,7 +17678,7 @@ const MENU = [
     const target = p ? list[p.side ?? list.length - 1] : null, rest = typed + PAUSE - performance.now();
     $$('.is-bad, .is-waiting', root).forEach(n => { if (n !== target) release(n, tab); }); if (!target) return;
     if (rest > 0) { clearTimeout(late.get(target)); late.delete(target); if (!target.classList.contains('is-bad')) target.classList.add('is-waiting'); timer = setTimeout(settle, rest); return; }
-    draw(target, { title: p.title, text: p.text, spot: p.spot, jump: p.jump }); drop(target); target.classList.remove('is-waiting'); target.classList.add('is-bad');
+    draw(target, { title: p.title, text: p.text, spot: p.spot, fix: p.fix, jump: p.jump }); drop(target); target.classList.remove('is-waiting'); target.classList.add('is-bad');
   }
   document.addEventListener('input', e => { typed = /^(insertText|insertComposition|delete|insertLineBreak)/.test(e.inputType || '') ? performance.now() : -Infinity; if (e.target.closest('.jwt-fields')) $('#jwt-error').classList.remove('show'); setTimeout(settle); }, true);
   document.addEventListener('focusout', () => { typed = -Infinity; setTimeout(settle); }); document.addEventListener('click', () => setTimeout(settle)); document.addEventListener('app:tabchange', () => setTimeout(settle));
