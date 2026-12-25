@@ -2854,7 +2854,7 @@ html[data-via="key"] .cs-option.cs-active:focus { background: var(--surface3); }
             </nav>
             <!-- Display version, independent of the saved-state schema version. -->
             <div class="sidebar-footer">
-                <span class="sidebar-version">v5.3.1</span>
+                <span class="sidebar-version">v5.3.2</span>
                 <button type="button" class="sidebar-link" id="data-export" data-action="DataFile.exportData" data-tip="Сохранить все поля, настройки и свои QR-логотипы в файл">Экспорт</button>
                 <button type="button" class="sidebar-link" id="data-import" data-action="DataFile.importData" data-tip="Загрузить файл экспорта: поля и настройки заменятся, QR-логотипы добавятся к вашим">Импорт</button>
                 <input type="file" id="data-import-file" accept=".json,application/json" hidden>
@@ -4541,9 +4541,9 @@ html[data-via="key"] .cs-option.cs-active:focus { background: var(--surface3); }
         // Auto-flips above/below depending on available space.
         // Uses event delegation — covers dynamically-injected elements (Postman field
         // rows, filter/collector buttons) without extra wiring.
-        const TIP_DELAY = 400;
+        const TIP_DELAY = 400, TIP_REST = 150;   // the wait before a tooltip comes, and how long it stays after the pointer has left
         let tipEl = null;
-        let tipTimer = null;
+        let tipTimer = null, tipGone = null;
         let tipTarget = null;
         let tipLeft = -Infinity, pressedOn = null, pressedAt = '';
 
@@ -4557,15 +4557,16 @@ html[data-via="key"] .cs-option.cs-active:focus { background: var(--surface3); }
             return tipEl;
         }
 
+        const tipShown = () => !!tipEl?.classList.contains('show');
         function hideTip() {
-            if (tipTimer) { clearTimeout(tipTimer); tipTimer = null; }
-            if (tipEl?.classList.contains('show')) { tipLeft = performance.now(); tipEl.classList.remove('show'); }
+            clearTimeout(tipTimer); clearTimeout(tipGone); tipTimer = tipGone = null;
+            if (tipShown()) { tipLeft = performance.now(); tipEl.classList.remove('show'); }
             tipTarget = null;
         }
 
         function positionTip(target, text) {
             const el = ensureTipEl();
-            el.textContent = text;
+            el.textContent = text; el.style.left = '0px';   // at the right edge its old place would squeeze the new text
             const r = target.getBoundingClientRect();
             const tr = el.getBoundingClientRect();
             const vw = window.innerWidth, vh = window.innerHeight;
@@ -4600,8 +4601,10 @@ html[data-via="key"] .cs-option.cs-active:focus { background: var(--surface3); }
             askTip(t, text);
         }
         function askTip(t, text, delay = TIP_DELAY) {
-            tipTarget = t;
-            if (tipTimer) clearTimeout(tipTimer);
+            const same = tipTarget === t && tipEl?.textContent === text; tipTarget = t;
+            clearTimeout(tipTimer); clearTimeout(tipGone);
+            // A tooltip that is still there does not go out and come back: it takes the new text and place at once.
+            if (tipShown()) { if (!same) { tipEl.classList.add('is-instant'); positionTip(t, text); } return; }
             const quick = performance.now() - tipLeft < 300;
             tipTimer = setTimeout(() => {
                 // Re-check that hover is still on the same target before showing
@@ -4611,13 +4614,20 @@ html[data-via="key"] .cs-option.cs-active:focus { background: var(--surface3); }
             }, quick ? 0 : delay);
         }
 
+        // The pointer left t. On its way to a neighbour it crosses empty space, so the tooltip waits a moment for the next one.
+        function leaveTip(t) {
+            if (tipTarget !== t) return;
+            if (!tipShown()) { hideTip(); return; }
+            clearTimeout(tipGone); tipGone = setTimeout(() => { tipEl.classList.remove('is-instant'); hideTip(); }, TIP_REST);
+        }
+
         function onTipLeave(e) {
             const t = e.target.closest('[data-tip]');
             if (!t) return;
             // Only hide if leaving the actual tipTarget (not a child element)
             if (e.relatedTarget && t.contains(e.relatedTarget)) return;
             if (t === pressedOn) pressedOn = null;
-            hideTip();
+            leaveTip(t);
         }
 
         document.addEventListener('mouseover', onTipEnter, true);
@@ -4955,7 +4965,7 @@ html[data-via="key"] .cs-option.cs-active:focus { background: var(--surface3); }
 
         // hideTip is public so a module that rebuilds tooltip-bearing nodes can close the popup first:
         // a removed element never fires mouseout, and the tooltip would outlive it.
-        return { csToggle, csSelect, csSetValue, copy, applyAriaToWrap, hideTip, askTip, syncSelections, stepNumber, syncNumberSteppers,
+        return { csToggle, csSelect, csSetValue, copy, applyAriaToWrap, hideTip, leaveTip, askTip, syncSelections, stepNumber, syncNumberSteppers,
             bindLabels, registerResults, freshResult, refreshResults, syncCopyControls, snapshot, toggleSecret, reversible };
     })();
 
@@ -16876,7 +16886,7 @@ const MENU = [
     const why = b => b.closest('.is-waiting, .is-stale') ? '' : $(':scope > .qt-bad:not(.is-ask)', b.closest('.is-bad') || b) ? 'Сначала исправьте ошибку' : WHY[current.tab]?.(b) || '';
     const under = e => { const h = e.target.closest?.('.qt-cap, .diff-toolbar'); return h && $$('button, a, summary', h).find(b => { const r = b.getBoundingClientRect(); return r.width && e.clientX >= r.left && e.clientX <= r.right && e.clientY >= r.top && e.clientY <= r.bottom && getComputedStyle(b).pointerEvents === 'none'; }) || null; };
     let over = null; const ask = (b, wait) => { const t = b && why(b); if (t) UI.askTip(b, t, wait); };
-    document.addEventListener('mousemove', e => { const b = under(e); if (b === over) return; if (over) UI.hideTip(); over = b; ask(b); });
+    document.addEventListener('mousemove', e => { const b = under(e); if (b === over) return; if (over) UI.leaveTip(over); over = b; ask(b); });
     document.addEventListener('click', e => { if (matchMedia('(hover: none)').matches) ask(under(e), 0); }); }
 
   // Results keep the facts and drop the commentary.
