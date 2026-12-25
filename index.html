@@ -2560,9 +2560,9 @@ label[for="ps-response"] { display: none !important; }
 #app-content .dg-row.dg-text { display: block; padding: 8px 16px; } #app-content .dg-row.dg-text:hover { background: none; } #app-content .dg-text .dg-value { font: 15px/25px var(--sans); max-width: none; width: 100%; white-space: pre-wrap; overflow-wrap: anywhere; user-select: text; }
 
 /* ===== the motion switch in the menu ===== */
-.qt-motion { position: relative; padding-right: 68px !important; } .qt-motion i { position: absolute; right: 14px; top: 14px; width: 40px; height: 24px; border-radius: 999px; background: var(--surface3); box-shadow: inset 0 0 0 1.5px var(--text-muted); transition: background-color 200ms ease; }
-.qt-motion i::after { content: ''; position: absolute; left: 4px; top: 4px; width: 16px; height: 16px; border-radius: 50%; background: var(--text-dim); transition: background-color 200ms ease; } @media (prefers-reduced-motion: no-preference) { .qt-motion i::after { transition: transform 200ms var(--flow), background-color 200ms ease; } }
-.qt-motion[aria-checked="true"] i { background: var(--accent); box-shadow: none; } .qt-motion[aria-checked="true"] i::after { background: var(--accent-text); transform: translateX(16px); }
+.qt-switch { position: relative; padding-right: 68px !important; } .qt-switch i { position: absolute; right: 14px; top: 14px; width: 40px; height: 24px; border-radius: 999px; background: var(--surface3); box-shadow: inset 0 0 0 1.5px var(--text-muted); transition: background-color 200ms ease; }
+.qt-switch i::after { content: ''; position: absolute; left: 4px; top: 4px; width: 16px; height: 16px; border-radius: 50%; background: var(--text-dim); transition: background-color 200ms ease; } @media (prefers-reduced-motion: no-preference) { .qt-switch i::after { transition: transform 200ms var(--flow), background-color 200ms ease; } }
+.qt-switch[aria-checked="true"] i { background: var(--accent); box-shadow: none; } .qt-switch[aria-checked="true"] i::after { background: var(--accent-text); transform: translateX(16px); }
 @media (max-width: 720px) { #app-content .panel-body .qt-sets .btn-check { height: 44px; min-height: 44px; } #app-content [data-dg-options="text"] .qr-seg { align-self: stretch; } #app-content [data-dg-options="text"] .qr-seg-btn { flex: 1 1 auto; padding: 0 4px; height: 36px; } }
 @media (max-width: 380px) { #app-content [data-dg-options="text"] .qr-seg-btn { font-size: 13px; letter-spacing: -.01em; } }
 @media (max-width: 350px) { #app-content [data-dg-options="text"] .qr-seg-btn { font-size: 12px; padding: 0 2px; } }
@@ -2581,7 +2581,8 @@ label[for="ps-response"] { display: none !important; }
 .jwt-fields label[for="jwt-secret"]::before { content: none; }
 
 /* ===== QR: the left side is wide enough for all nine kinds in one row ===== */
-@media (min-width: 1240px) { #tab-qr .main > .panel:first-child { flex: 0 0 max(50% - 6px, 776px); } #tab-qr .main > .panel:last-child { flex: 1 1 0; min-width: 0; } }
+@media (min-width: 1240px) { html:not([data-column]) #tab-qr .main > .panel:first-child { flex: 0 0 max(50% - 6px, 776px); } html:not([data-column]) #tab-qr .main > .panel:last-child { flex: 1 1 0; min-width: 0; } }
+@media (min-width: 1480px) { html[data-column] #tab-qr .main > .panel:first-child { flex: 0 0 max(50% - 6px, 776px); } html[data-column] #tab-qr .main > .panel:last-child { flex: 1 1 0; min-width: 0; } }
 
 /* ===== scroll bar: a slim rounded thumb without arrows, kept clear of the round corners ===== */
 @supports selector(::-webkit-scrollbar) {
@@ -2730,7 +2731,7 @@ p.qt-ver { margin: 0; padding: 12px 14px 8px; }
   @keyframes qt-fade { from { opacity: 0; } }
 }
 /* called up from the keyboard: at once. Transitions only, so that taking the mouse again replays nothing. */
-html[data-via="key"] :is(.qt-map, .qt-dim, .qt-glide, .qt-brand > svg, .qt-menu-btn line, .qt-pop > .qt-sheet, .qt-more > div, .cs-dropdown, .cs-toggle svg, .qt-cal, .qt-color, .rx-help > .field-details-body, .field-details > summary > svg, .qr-decor-title > svg, .qt-pop > summary > svg, .qt-more .qt-icon svg, .qt-knob, .qt-rest svg) { transition: none; }
+html[data-via="key"] :is(.qt-map, .qt-dim, .qt-glide, .qt-switch i::after, .qt-brand > svg, .qt-menu-btn line, .qt-pop > .qt-sheet, .qt-more > div, .cs-dropdown, .cs-toggle svg, .qt-cal, .qt-color, .rx-help > .field-details-body, .field-details > summary > svg, .qr-decor-title > svg, .qt-pop > summary > svg, .qt-more .qt-icon svg, .qt-knob, .qt-rest svg) { transition: none; }
 html[data-via="key"] :is(.field-details, .qr-decor, .qt-pop, .qt-more)::details-content { transition: none; }
 
 /* ===== sheets lie over the page (place() in the shell script); a scroll bar stands in the margin and moves nothing ===== */
@@ -2791,6 +2792,41 @@ html[data-via="key"] .cs-option.cs-active:focus { background: var(--surface3); }
 /* the camera on a phone is round, like every main button there; while it runs it says how to stop it */
 @media (max-width: 720px) { #app-content .qt-acts > #qr-camera-btn:not(.qt-icon) { padding: 0 14px; } #app-content .qt-acts > #qr-camera-btn:not(.qt-icon)[aria-pressed="false"] { width: var(--ib); padding: 0; justify-content: center; } #qr-camera-btn > span { display: none; } #qr-camera-btn[aria-pressed="true"]::after { content: 'Стоп'; } }
 @media (max-width: 359px) { .qt-acts:has(#qr-camera-btn[aria-pressed="true"]) [data-action="QR.pasteImage"] { display: none; } }
+/* ===== The menu as one column at the left: it is as tall as the window, the logo stands on it, the header beside it names the open tool ===== */
+.qt-list, .qt-title { display: none; }
+[data-column] body { padding-left: 240px; } [data-column] :is(.qt-cats, .qt-bar) { display: none; }
+[data-column] .qt-list { position: fixed; z-index: 30; left: 16px; top: 12px; bottom: 16px; width: 228px; display: flex; padding: 58px 0 8px; background: var(--surface); border: 1px solid var(--border); border-radius: 20px; }
+.qt-roll { flex: 1; min-width: 0; overflow: hidden auto; overscroll-behavior: contain; scroll-padding: 32px 0; scrollbar-width: none; -webkit-mask-image: linear-gradient(transparent, #000 var(--ft, 0px), #000 calc(100% - var(--fb, 0px)), transparent); mask-image: linear-gradient(transparent, #000 var(--ft, 0px), #000 calc(100% - var(--fb, 0px)), transparent); } .qt-roll::-webkit-scrollbar { display: none; }
+/* a section and its tools never read as one list: the name is bright and stands further left, the tools are lighter and stand under it.
+   The lines share the height of the window, so the whole list is seen at once: 17 tools and 5 names of sections */
+.qt-rows { --line: clamp(24px, (100dvh - 98px) / 21.8, 34px); position: relative; padding: 0 8px; }
+.qt-rows > h2 { display: flex; align-items: flex-end; height: calc(var(--line) * .95); padding: 0 12px 2px; font: 600 14px/20px var(--sans); color: var(--text); }
+.qt-rows > button { position: relative; z-index: 1; display: block; width: 100%; height: var(--line); padding: 0 12px 0 28px; border: 0; border-radius: 999px; background: none; color: var(--text-dim); font: 400 14px/20px var(--sans); text-align: left; white-space: nowrap; transition: color 160ms ease, background-color 160ms ease; }
+.qt-rows > button:is(:hover, [aria-current]) { color: var(--text); } .qt-rows > button[aria-current] { font-weight: 600; } .qt-rows > button:hover { background: color-mix(in srgb, var(--text) 5%, transparent); }
+.qt-rows > .qt-glide { background: var(--pill-on); box-shadow: var(--rise); }
+[data-column] .qt-head { grid-template-columns: minmax(0, 1fr) auto; } [data-column] .qt-brand { position: absolute; left: -220px; top: 9px; }
+[data-column] .qt-title { display: flex; flex-wrap: wrap; gap: 0 12px; height: 24px; overflow: hidden; } .qt-title > * { font: 400 14px/24px var(--sans); color: var(--text-muted); white-space: nowrap; } .qt-title > h1 { font-weight: 600; font-size: 16px; color: var(--text); }
+@media (max-width: 1240px) { [data-column] .qt-head.is-find :is(.qt-title > span, .qt-bin) { visibility: hidden; } }
+@media (max-width: 720px) { .qt-column { display: none; } }
+/* the other menu comes: the page melts from one look into the other */
+.is-reseating .theme-toggle { view-transition-name: none; } .is-reseating::view-transition { pointer-events: none; }
+.is-reseating::view-transition-old(root) { animation: qt-gone 200ms cubic-bezier(.4, 0, .2, 1) both; mix-blend-mode: plus-lighter; } .is-reseating::view-transition-new(root) { animation: qt-come 200ms cubic-bezier(.4, 0, .2, 1) both; mix-blend-mode: plus-lighter; }
+
+/* ===== Once after the update: which menu to keep, and where it is changed later ===== */
+.qt-wall { margin: auto; padding: 24px; border: 1px solid var(--border); border-radius: 28px; background: var(--pop); box-shadow: var(--float); outline: none; } .qt-wall[open] { display: flex; gap: 12px; } .qt-wall::backdrop { background: rgba(0,0,0,.5); }
+:is(.qt-wall, .qt-point) > button { height: 40px; min-height: 0; padding: 0 16px; border: 0; border-radius: 999px; font: 500 14px/20px var(--sans); white-space: nowrap; cursor: pointer; transition: background-color 160ms ease; } .qt-wall > button { height: 48px; padding: 0 24px; font-size: 16px; }
+:is(.qt-wall, .qt-point) > .btn-secondary { background: color-mix(in srgb, var(--text) 8%, transparent); color: var(--text); } :is(.qt-wall, .qt-point) > .btn-secondary:is(:hover, :focus-visible) { background: color-mix(in srgb, var(--text) 14%, transparent); }
+.qt-wall > .btn-primary { background: var(--accent); color: var(--accent-text); } .qt-wall > .btn-primary:is(:hover, :focus-visible) { background: var(--text-dim); }
+.qt-point { position: absolute; z-index: 40; right: 9px; top: 68px; display: flex; align-items: center; gap: 16px; padding: 12px 12px 12px 20px; border: 1px solid var(--border); border-radius: 20px; background: var(--pop); box-shadow: var(--float); } .qt-point[hidden] { display: none; }
+.qt-point > p { margin: 0; font: 500 14px/20px var(--sans); color: var(--text); white-space: nowrap; }
+/* the corner looks at the middle of «…», and the button itself is lit while the hint is there */
+.qt-point::before { content: ''; position: absolute; right: 15px; top: -8px; width: 14px; height: 14px; border: solid var(--border); border-width: 1px 0 0 1px; border-radius: 4px 0 0; background: var(--pop); transform: rotate(45deg); } .qt-head:has(> .qt-point:not([hidden])) .qt-more > summary { background: var(--surface3); color: var(--text); }
+@media (prefers-reduced-motion: no-preference) {
+  .qt-wall, .qt-wall::backdrop, .qt-point { transition: opacity 160ms var(--flow), transform 160ms var(--flow), display 160ms allow-discrete, overlay 160ms allow-discrete; } .qt-wall:not([open]), .qt-wall:not([open])::backdrop, .qt-point[hidden] { opacity: 0; } .qt-point { transform-origin: calc(100% - 22px) 0; }
+  @starting-style { .qt-wall[open] { opacity: 0; transform: scale(.97); } .qt-wall[open]::backdrop { opacity: 0; } .qt-point:not([hidden]) { opacity: 0; transform: translateY(-8px) scale(.97); } }
+  html:is(.is-reseating, [data-via="key"]) :is(.qt-wall, .qt-wall::backdrop) { transition: none; }
+}
+
 /* ===== The comparison over the whole window ===== */
 #tab-diff.is-full .diff-result.diff-result { position: fixed; inset: 0; z-index: 42; min-height: 0; margin: 0; padding: max(4px, env(safe-area-inset-top, 0px)) max(4px, env(safe-area-inset-right, 0px)) max(4px, env(safe-area-inset-bottom, 0px)) max(4px, env(safe-area-inset-left, 0px)); border: 0; border-radius: 0; }
 #app-content .diff-toolbar > .qt-full:not(.qt-icon) { background: color-mix(in srgb, var(--text) 6%, transparent); width: auto; height: var(--ib); min-height: 0; padding: 0 16px; margin-left: 0; } .qt-full:not(.qt-icon) > svg { display: none; }
@@ -2854,7 +2890,7 @@ html[data-via="key"] .cs-option.cs-active:focus { background: var(--surface3); }
             </nav>
             <!-- Display version, independent of the saved-state schema version. -->
             <div class="sidebar-footer">
-                <span class="sidebar-version">v5.3.2</span>
+                <span class="sidebar-version">v5.4</span>
                 <button type="button" class="sidebar-link" id="data-export" data-action="DataFile.exportData" data-tip="Сохранить все поля, настройки и свои QR-логотипы в файл">Экспорт</button>
                 <button type="button" class="sidebar-link" id="data-import" data-action="DataFile.importData" data-tip="Загрузить файл экспорта: поля и настройки заменятся, QR-логотипы добавятся к вашим">Импорт</button>
                 <input type="file" id="data-import-file" accept=".json,application/json" hidden>
@@ -16512,30 +16548,31 @@ html[data-via="key"] .cs-option.cs-active:focus { background: var(--surface3); }
     </script>
 <script>
 // Sections and tools of the top menu. `find` holds words people type when they do not know the tool's name.
+// `row` is the name in the column at the left, where every line has to be clear by itself.
 const MENU = [
   { id: 'json', name: 'JSON', tools: [
     { id: 'check', tab: 'validate', name: 'Проверка и формат', title: 'Проверка и формат JSON', about: 'Ошибки, отступы, экранирование', lead: 'Вставьте JSON, ошибки появятся сразу', find: 'json валидатор validator lint линт синтаксис format pretty beautify красиво minify сжать одну строку escape unescape слеши кавычки дубли' },
-    { id: 'path', tab: 'jsonpath', name: 'Поиск', title: 'Поиск по JSON', about: 'Достать значения по пути', find: 'jsonpath путь фильтр выборка найти поле id массив элементы' },
-    { id: 'diff', tab: 'diff', name: 'Сравнение', title: 'Сравнение', about: 'Чем отличаются два ответа', lead: 'Два JSON или любых текста', find: 'diff разница отличия сравнить json' },
-    { id: 'schema', tab: 'schema', name: 'Схема', title: 'JSON Schema', about: 'JSON Schema из примера ответа', lead: 'Вставьте пример ответа, схема появится сразу', find: 'json schema контракт типы required структура' },
+    { id: 'path', tab: 'jsonpath', name: 'Поиск', row: 'Поиск по JSON', title: 'Поиск по JSON', about: 'Достать значения по пути', find: 'jsonpath путь фильтр выборка найти поле id массив элементы' },
+    { id: 'diff', tab: 'diff', name: 'Сравнение', row: 'Сравнение JSON', title: 'Сравнение', about: 'Чем отличаются два ответа', lead: 'Два JSON или любых текста', find: 'diff разница отличия сравнить json' },
+    { id: 'schema', tab: 'schema', name: 'Схема', row: 'JSON Schema', title: 'JSON Schema', about: 'JSON Schema из примера ответа', lead: 'Вставьте пример ответа, схема появится сразу', find: 'json schema контракт типы required структура' },
   ] },
   { id: 'api', name: 'API-тесты', tools: [
     { id: 'case', tab: 'testcase', name: 'Тест-кейс Allure', title: 'Тест-кейс для Allure', about: 'Готовый текст кейса из cURL', lead: 'Вставьте cURL и ответ сервера', find: 'allure testops curl markdown шаги запрос ответ' },
     { id: 'postman', tab: 'pmscript', name: 'Скрипт Postman', title: 'Скрипт проверок для Postman', about: 'Проверки по примеру ответа', find: 'postman scripts tests автотест коллекция переменные pm.test статус' },
   ] },
-  { id: 'code', name: 'JWT, Base64, QR', tools: [
+  { id: 'code', name: 'JWT, Base64, QR', row: 'Конвертеры', tools: [
     { id: 'jwt', tab: 'jwt', name: 'JWT', title: 'JWT', about: 'Прочитать токен или собрать свой', lead: 'Вставьте токен слева или правьте данные справа', find: 'jwt token токен bearer authorization подпись hs256 exp срок payload' },
     { id: 'base64', tab: 'b64', name: 'Base64', title: 'Base64', about: 'Текст, картинки, сертификаты', find: 'base64 base64url картинка изображение сертификат pkcs der cms гост подпись' },
     { id: 'qr', tab: 'qr', name: 'QR-код', title: 'QR-код', about: 'Создать или прочитать с картинки', find: 'qr код камера скриншот wifi vcard визитка логотип распознать' },
   ] },
   { id: 'text', name: 'Текст', tools: [
-    { id: 'textdiff', tab: 'diff', name: 'Сравнение', title: 'Сравнение', about: 'Чем отличаются два текста', lead: 'Два текста или два JSON', find: 'diff разница отличия сравнить текст' },
+    { id: 'textdiff', tab: 'diff', name: 'Сравнение', row: 'Сравнение текстов', title: 'Сравнение', about: 'Чем отличаются два текста', lead: 'Два текста или два JSON', find: 'diff разница отличия сравнить текст' },
     { id: 'chars', tab: 'text', mode: 'text', name: 'Подсчёт символов', title: 'Подсчёт символов', about: 'Длина, байты, скрытые знаки', lead: 'Вставьте текст, подсчёт появится сразу', find: 'счётчик посчитать длина количество символов байт невидимые пробелы nbsp zero width кириллица латиница смешанные' },
     { id: 'url', tab: 'text', mode: 'url', name: 'Разбор ссылки', title: 'Разбор ссылки', about: 'Параметры и адрес без %-кодов', lead: 'Вставьте ссылку, параметры появятся сразу', find: 'url uri ссылка query параметры percent encode decode процент адрес хост' },
     { id: 'layout', tab: 'layout', name: 'Раскладка и транслит', title: 'Раскладка и транслит', about: 'Ghbdtn → Привет, Юлия → Iuliia', find: 'раскладка клавиатура ghbdtn punto транслит латиница загранпаспорт slug' },
     { id: 'regex', tab: 'regex', name: 'Регулярные выражения', title: 'Регулярные выражения', about: 'Проверить, найти, заменить', find: 'regex regexp регулярки шаблон маска поиск замена инн' },
   ] },
-  { id: 'data', name: 'Генератор и время', tools: [
+  { id: 'data', name: 'Генератор и время', row: 'Генератор данных', tools: [
     { id: 'values', tab: 'data', mode: 'uuid', name: 'Тестовые данные', title: 'Тестовые данные', about: 'UUID, ФИО, почта, телефон, строка нужной длины', find: 'генератор случайные данные uuid guid фио имя почта email телефон строка символы пароль число random' },
     { id: 'fish', tab: 'data', mode: 'text', name: 'Рыбный текст', title: 'Рыбный текст', about: 'Русский или Lorem ipsum, с точным числом символов', find: 'рыба рыбатекст lorem ipsum лорем ипсум заглушка сгенерировать создать генератор текста символов по количеству лимит граница 255 длина абзац предложение слово' },
     { id: 'time', tab: 'data', mode: 'date', name: 'Дата и время', title: 'Дата и время', about: 'Unix-время и дата в любом поясе', lead: 'Дата, ISO-строка или Unix-время', find: 'unix timestamp epoch часовой пояс utc iso секунды миллисекунды' },
@@ -16561,8 +16598,11 @@ const MENU = [
   const strip = $('.qt-pills', tools);
   // One bin for the whole tool, always at one place: outside the blocks, away from «Копировать».
   const bar = el('div', 'qt-bar'), bin = el('button', 'qt-icon qt-bin', svg('<path d="M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13M10 11v5M14 11v5"/>', 18)); bin.type = 'button'; bin.disabled = true; bin.dataset.tip = 'Очистить страницу'; bin.setAttribute('aria-label', 'Очистить страницу'); bar.append(tools, bin);
+  // The second look of the menu, chosen in «…»: all tools in one column at the left, and the header names the open one.
+  const rail = el('nav', 'qt-list', `<div class="qt-roll"><div class="qt-rows"><i class="qt-glide"></i>${MENU.map(c => `<h2>${c.row || c.name}</h2>${c.tools.map(t => `<button type="button" data-tool="${t.id}">${t.row || t.name}</button>`).join('')}`).join('')}</div></div>`), lines = $('.qt-rows', rail);
+  const title = el('div', 'qt-title', '<h1></h1><span></span>'); rail.setAttribute('aria-label', 'Инструменты'); $('.qt-side', head).before(title);
   map.hidden = dim.hidden = true;
-  document.body.prepend(head, bar, map, dim);
+  document.body.prepend(head, rail, bar, map, dim);
   $('.qt-more', head).before($('#theme-toggle'));
   // The three dots: one wave when the mouse comes. It always runs to its end, so it never breaks off, and the dots always come back to the middle.
   { const more = $('.qt-more', head), face = $('summary', more), dots = $$('circle', face); let wave = [];
@@ -16576,18 +16616,61 @@ const MENU = [
   $('.qt-more > div', head).innerHTML = `<button class="qt-row" type="button" data-action="DataFile.exportData"><b>Экспорт</b><span>Сохранить поля, настройки и логотипы в файл</span></button>
     <button class="qt-row" type="button" data-action="DataFile.importData"><b>Импорт</b><span>Загрузить такой файл на другом компьютере</span></button>
     <button class="qt-row" type="button" data-action="DataFile.clearAll"><b>Очистить всё</b><span>Все инструменты станут как при первом открытии. Тема и логотипы QR останутся</span></button>
-    <button class="qt-row qt-motion" type="button" role="switch"><b>Анимации</b><span></span><i aria-hidden="true"></i></button>
+    <button class="qt-row qt-switch qt-column" type="button" role="switch"><b>Меню слева</b><span></span><i aria-hidden="true"></i></button>
+    <button class="qt-row qt-switch qt-motion" type="button" role="switch"><b>Анимации</b><span></span><i aria-hidden="true"></i></button>
     <p class="qt-ver">QA Tools ${$('.sidebar-version').textContent}</p>`;
   { const b = $('.qt-motion', head), show = () => { b.setAttribute('aria-checked', String(!QtCalm.matches)); $('span', b).textContent = QtCalm.forced ? 'Включены, хотя в системе они отключены' : QtCalm.matches ? (QtCalm.system ? 'Отключены в системе. Нажмите, чтобы включить здесь' : 'Отключены') : 'Плавные переходы и отклик кнопок'; };
     b.addEventListener('click', e => { e.stopPropagation(); QtCalm.set(QtCalm.matches); show(); }); QtCalm.onchange = show; show(); }
 
   function glide(box, animate) {
-    const on = $('[aria-selected="true"]', box), g = $('.qt-glide', box); if (!on || !on.offsetWidth) return;
+    const on = $('[aria-selected="true"], [aria-current="page"]', box), g = $('.qt-glide', box); if (!on || !on.offsetWidth) return;
     g.classList.toggle('is-on', !!animate);
     const r = on.getBoundingClientRect(), o = box.getBoundingClientRect(); g.style.cssText = `width:${r.width}px;height:${r.height}px;transform:translate(${r.left - o.left}px,${r.top - o.top}px)`;
   }
   // A font that arrives late changes the width of the tabs, the pill follows.
   const fits = new ResizeObserver(all => new Set(all.map(x => x.target.parentElement).filter(Boolean)).forEach(box => glide(box)));
+
+  // In a low window the column scrolls and fades out where it goes on.
+  { const roll = $('.qt-roll', rail), fade = () => { const top = roll.scrollTop, rest = roll.scrollHeight - roll.clientHeight - top; roll.style.setProperty('--ft', top > 4 ? '28px' : '0px'); roll.style.setProperty('--fb', rest > 4 ? '28px' : '0px'); };
+    roll.addEventListener('scroll', fade, { passive: true }); new ResizeObserver(fade).observe(roll); }
+  // Which of the two menus is on. The column needs room: in a narrower window the blocks beside it would not fit, so the menu is at the top there.
+  const wide = matchMedia('(min-width: 1130px)'); let column = false, turnColumn;
+  { const KEY = 'jt-menu', b = $('.qt-column', head);
+    try { column = localStorage.getItem(KEY) === 'column'; } catch (e) { console.debug('No storage', e); }
+    const seat = () => {
+      const on = column && wide.matches; document.documentElement.toggleAttribute('data-column', on); if (on) $('.qt-side', head).prepend(bin); else bar.append(bin);
+      b.setAttribute('aria-checked', String(column)); $('span', b).textContent = column && !on ? 'Окно узкое, поэтому меню пока сверху' : 'Все инструменты одним списком';
+      [$('.qt-cats', head), strip, lines].forEach(box => glide(box)); if (current) { center(); $('[aria-current]', lines).scrollIntoView({ block: 'nearest' }); }
+    };
+    turnColumn = (on, first) => {
+      const turn = () => { first?.(); column = on; try { if (on) localStorage.setItem(KEY, 'column'); else localStorage.removeItem(KEY); } catch (e) { console.debug('No storage', e); } seat(); };
+      if (wide.matches && !QtCalm.matches && document.documentElement.dataset.via !== 'key') QtMotion.melt(turn, null, 'is-reseating'); else turn();
+    };
+    b.addEventListener('click', e => { e.stopPropagation(); UI.hideTip(); turnColumn(!column); });
+    wide.addEventListener('change', seat); seat(); }
+
+  // --- once after the update: which menu to keep ---
+  // Asked one time in a browser, and only of a person who has been here before (their save is there) in a window with room for the column.
+  // A new visitor has no old menu to miss and is never asked, also not on the second visit.
+  const toAsk = () => {
+    const KEY = 'jt-wall';
+    try { const known = localStorage.getItem(STORAGE_KEY) !== null; if (localStorage.getItem(KEY) || (known && !wide.matches)) return false; localStorage.setItem(KEY, 'asked'); return known && !column; }
+    catch (e) { console.debug('No storage, no question', e); return false; }
+  };
+  const ask = () => {
+    const box = el('dialog', 'qt-wall', '<button type="button" class="btn-secondary">Верни стену</button><button type="button" class="btn-primary">Я люблю всё, что ты делаешь</button>'), [back, love] = $$('button', box);
+    box.setAttribute('aria-label', 'Какое меню оставить'); box.tabIndex = -1; document.body.append(box); box.showModal(); box.focus();
+    // The page behind the window does not hear the keys: the search would open under it.
+    box.addEventListener('keydown', e => e.stopPropagation()); love.addEventListener('click', () => box.close()); back.addEventListener('click', () => turnColumn(true, () => box.close()));
+    box.addEventListener('close', () => { setTimeout(() => box.remove(), 300); point(); });
+  };
+  // Then a hint shows where the menu is changed later. Any press takes it away.
+  const point = () => {
+    const tip = el('div', 'qt-point', `<p>${column ? 'Вернуть меню наверх можно здесь' : 'Меню слева включается здесь'}</p><button type="button" class="btn-secondary">Понятно</button>`), dots = $('.qt-more', head);
+    const off = e => { if (e.type === 'pointerdown' ? tip.contains(e.target) : e.type === 'keydown' && e.key !== 'Escape') return; tip.hidden = true; setTimeout(() => tip.remove(), 300); ['pointerdown', 'keydown'].forEach(t => window.removeEventListener(t, off, true)); dots.removeEventListener('toggle', off); };
+    tip.setAttribute('role', 'status'); head.append(tip); $('button', tip).addEventListener('click', off); ['pointerdown', 'keydown'].forEach(t => window.addEventListener(t, off, true)); dots.addEventListener('toggle', off);
+    if (document.documentElement.dataset.via === 'key') $('button', tip).focus();
+  };
 
   // --- map ---
   map.innerHTML = `<div class="qt-cols">${MENU.map(c => `<section class="qt-col"><h2>${c.name}</h2>${c.tools.map(t => `<button class="qt-row" type="button" data-tool="${t.id}">${t.name}<span>${t.about}</span></button>`).join('')}</section>`).join('')}<section class="qt-col qt-found" hidden></section></div><div class="qt-none" hidden>Такого инструмента нет. Попробуйте другое слово: «токен», «картинка», «unix»</div>`;
@@ -16636,7 +16719,7 @@ const MENU = [
   document.addEventListener('click', e => $$('.qt-pop[open], .qt-more[open], .rx-help[open]').forEach(d => { if (!d.contains(e.target) || e.target.closest('.qt-more .qt-row, .qt-sheet > .btn-secondary')) d.open = false; }));
 
   // --- navigation ---
-  $$('.qt-cats [data-cat]', head).forEach(b => fits.observe(b));
+  $$('.qt-cats [data-cat], .qt-rows [data-tool]').forEach(b => fits.observe(b));
   const center = () => { const on = $('[aria-selected="true"]', strip); if (on && tools.scrollWidth > tools.clientWidth) tools.scrollLeft = on.offsetLeft - (tools.clientWidth - on.offsetWidth) / 2; };
   function paint(prev) {
     const t = current, same = prev && prev.cat === t.cat;
@@ -16646,7 +16729,9 @@ const MENU = [
       $$('button', strip).forEach(b => b.remove());
       strip.append(...t.cat.tools.map(x => { const b = el('button', '', x.name); b.type = 'button'; b.dataset.tool = x.id; b.dataset.tip = x.about; b.setAttribute('role', 'tab'); b.setAttribute('aria-selected', String(x === t)); fits.observe(b); return b; }));
     }
-    glide($('.qt-cats', head), !!prev); glide(strip, same);
+    const line = $(`[data-tool="${t.id}"]`, lines); $$('[data-tool]', lines).forEach(b => { if (b === line) b.setAttribute('aria-current', 'page'); else b.removeAttribute('aria-current'); });
+    $('h1', title).textContent = t.title; $('span', title).textContent = t.about;
+    glide($('.qt-cats', head), !!prev); glide(strip, same); glide(lines, !!prev); line.scrollIntoView({ block: 'nearest' });
     $('.qt-menu-btn span', head).textContent = t.cat.name; center();
     const root = $('#tab-' + t.tab); root.setAttribute('aria-label', t.title);
     document.title = `${t.name} — QA Tools`; document.body.dataset.tool = t.id;
@@ -16668,7 +16753,7 @@ const MENU = [
   head.addEventListener('click', e => { const b = e.target.closest('[data-cat]'); if (b) go(last[b.dataset.cat] || MENU.find(c => c.id === b.dataset.cat).tools[0].id); });
   document.addEventListener('app:tabchange', e => { if (current && current.tab !== e.detail.tab) { const prev = current; current = TOOLS.find(x => x.tab === e.detail.tab); last[current.cat.id] = current.id; paint(prev); } });
   window.addEventListener('hashchange', () => go(location.hash.slice(1)));
-  window.addEventListener('resize', () => { glide($('.qt-cats', head)); glide(strip); });
+  window.addEventListener('resize', () => { glide($('.qt-cats', head)); glide(strip); glide(lines); });
 
   // --- every panel: one name, one hint icon, its own actions. Nothing is written twice ---
   const T = id => $('#tab-' + id), A = (root, name) => $(`[data-action="${name}"]`, root);
@@ -16820,7 +16905,7 @@ const MENU = [
     const change = open => {
       if (open === on()) return;
       const whole = pane.scrollHeight <= pane.clientHeight; if (open) from = [area.scrollTop, pane.scrollTop];
-      r.classList.toggle('is-full', open); [$('.qt-head'), $('.qt-bar'), ed].forEach(n => { n.inert = open; }); if (!open) { area.scrollTop = from[0]; if (whole) pane.scrollTop = from[1]; }
+      r.classList.toggle('is-full', open); [$('.qt-head'), $('.qt-list'), $('.qt-bar'), ed].forEach(n => { n.inert = open; }); if (!open) { area.scrollTop = from[0]; if (whole) pane.scrollTop = from[1]; }
       if (open) { wide.className = 'btn-secondary qt-full'; wide.innerHTML = ICON.back + '<span>Свернуть</span>'; wide.dataset.tip = 'Или клавиша Esc'; wide.setAttribute('aria-label', 'Свернуть'); }
       else { iconic(wide, ICON.wide, 'На весь экран'); wide.classList.add('qt-full', 'qt-wait'); refresh(); }
     };
@@ -16987,12 +17072,12 @@ const MENU = [
     return list.find(x => x.mode === mode) || list[0];
   };
   const open = go; go = id => { open(id); seat(); refresh(); fresh(); };
-  go((start || lastTool() || TOOLS[0]).id); if (!start) openMap(false);
+  go((start || lastTool() || TOOLS[0]).id); if (toAsk()) ask(); else if (!start) openMap(false);
   // A tooltip on a field shows only what does not fit on the screen.
   const spare = e => { const x = e.target.closest?.('.field-path, .field-val'); if (!x) return; const full = x.dataset.full ||= x.dataset.tip; if (x.scrollWidth > x.clientWidth || x.textContent.replace(/^= /, '') !== full) x.dataset.tip = full; else delete x.dataset.tip; };
   for (const t of ['pointerover', 'mouseover']) window.addEventListener(t, spare, true);
   { const t = $('#b64-drop strong.keys-only'), n = $('#b64-drop .tool-note'); if (t) t.textContent = 'Вставьте, перетащите или выберите картинку'; if (n) n.textContent = 'PNG, JPG, WebP, GIF, BMP, AVIF, ICO'; }
-  document.fonts?.addEventListener('loadingdone', () => { glide($('.qt-cats', head)); glide(strip); UI.syncSelections(); center(); });
+  document.fonts?.addEventListener('loadingdone', () => { glide($('.qt-cats', head)); glide(strip); glide(lines); UI.syncSelections(); center(); });
   window.QtShell = { go: id => go(id), openMap, closeMap, MENU };
 })();
 // ===== Readable text of any size, and several character sets at once =====
@@ -17673,7 +17758,7 @@ const MENU = [
   // Another tab: the old working area melts into the new one. What is the same in both stands still, nothing goes through
   // an empty page. A browser without view transitions, the keyboard and a page with motion turned off change in one step.
   // With a menu, a list or a pop-up open over the page it changes at once too: the thing that leaves has its own motion.
-  const TABS = '.qt-head [data-cat], .qt-tools [data-tool], .qr-seg-btn, .qr-types .qr-chip', OVER = '.qt-map:not([hidden]), .qt-more[open], .qt-pop[open], .rx-help[open], .custom-select.open, .qt-cal:not([hidden]), .qt-color:not([hidden])';
+  const TABS = '.qt-head [data-cat], .qt-tools [data-tool], .qt-list [data-tool], .qr-seg-btn, .qr-types .qr-chip', OVER = '.qt-map:not([hidden]), .qt-more[open], .qt-pop[open], .rx-help[open], .custom-select.open, .qt-cal:not([hidden]), .qt-color:not([hidden])';
   let melting = null, covered = false, waiting = 0;
   function melt(change, pressed, kind = 'is-switching') {
     const root = document.documentElement, held = pressed && pressed.closest('.qr-seg, .qr-types');
@@ -17681,15 +17766,15 @@ const MENU = [
     // A switch scrolled half out of its panel or of the page would come out over the edge, so it melts with the rest.
     const inside = box => { if (!box) return true; const a = held.getBoundingClientRect(), b = box.getBoundingClientRect(); return a.top >= b.top && a.bottom <= b.bottom; };
     $$('.is-held').forEach(n => n.classList.remove('is-held')); if (held && inside(held.closest('.panel-body')) && inside($('#app-content'))) held.classList.add('is-held');
-    root.classList.remove('is-switching', 'is-widening'); root.classList.add(kind); root.classList.toggle('is-regrouped', !!pressed && !pressed.closest('.qt-tools, #app-content'));
+    root.classList.remove('is-switching', 'is-widening', 'is-reseating'); root.classList.add(kind); root.classList.toggle('is-regrouped', !!pressed && !pressed.closest('.qt-tools, #app-content'));
     waiting++; const now = melting = document.startViewTransition(() => { waiting--; change(); });
-    const over = () => { if (melting !== now) return; melting = null; root.classList.remove('is-switching', 'is-widening', 'is-regrouped'); $$('.is-held').forEach(n => n.classList.remove('is-held')); };
+    const over = () => { if (melting !== now) return; melting = null; root.classList.remove('is-switching', 'is-widening', 'is-reseating', 'is-regrouped'); $$('.is-held').forEach(n => n.classList.remove('is-held')); };
     now.ready.catch(e => console.debug('The tab changed in one step', e)); now.finished.then(over, over);
   }
   // The press is held back until the old picture is taken, then it goes on to the tab as it was. While an earlier press
   // still waits for that, the chosen tab is about to change, so a press on it counts too.
   function press(tab, e) {
-    if (!tab || covered || tab.disabled || (!waiting && (tab.getAttribute('aria-pressed') || tab.getAttribute('aria-selected')) === 'true')) return false;
+    if (!tab || covered || tab.disabled || (!waiting && ((tab.getAttribute('aria-pressed') || tab.getAttribute('aria-selected')) === 'true' || tab.hasAttribute('aria-current')))) return false;
     melt(() => tab.dispatchEvent(new MouseEvent('click', { bubbles: true, cancelable: true, view: window, detail: e.detail, clientX: e.clientX, clientY: e.clientY })), tab);
     return true;
   }
