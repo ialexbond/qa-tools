@@ -2327,6 +2327,10 @@ body[data-tool="time"] .dg-row-label { font-size: 13px !important; line-height: 
 ::view-transition-old(qt-page), ::view-transition-new(qt-page), ::view-transition-old(qt-tabs), ::view-transition-new(qt-tabs) { mix-blend-mode: plus-lighter; }
 @keyframes qt-gone { to { opacity: 0; } } @keyframes qt-come { from { opacity: 0; } }
 /* what lies over the area keeps its own motion: the switch that was pressed, a hint, a notice */
+/* the comparison grows to the whole window and back: both pictures keep their size and their upper left corner, only the frame moves */
+.is-widening, .is-widening .theme-toggle { view-transition-name: none; } .is-widening::view-transition { pointer-events: none; } .is-widening .diff-result { view-transition-name: qt-full; }
+::view-transition-group(qt-full) { overflow: clip; background: var(--surface); border-radius: 20px; animation-duration: 260ms; animation-timing-function: var(--flow); } ::view-transition-old(qt-full), ::view-transition-new(qt-full) { width: auto; height: auto; mix-blend-mode: plus-lighter; }
+::view-transition-old(qt-full) { animation: qt-gone 200ms cubic-bezier(.4, 0, .2, 1) both; } ::view-transition-new(qt-full) { animation: qt-come 200ms cubic-bezier(.4, 0, .2, 1) both; }
 .is-switching .is-held { view-transition-name: qt-held; } .is-switching .tip-popup { view-transition-name: qt-hint; } .is-switching #snackbar { view-transition-name: qt-note; }
 .is-switching::view-transition-group(*) { animation: none; }
 ::view-transition-old(qt-held), ::view-transition-old(qt-hint), ::view-transition-old(qt-note) { display: none; } ::view-transition-new(qt-held), ::view-transition-new(qt-hint), ::view-transition-new(qt-note) { animation: none; }
@@ -2738,6 +2742,8 @@ html[data-via="key"] :is(.field-details, .qr-decor, .qt-pop, .qt-more)::details-
 .panel-body > .kb-output { scrollbar-gutter: stable; margin-right: calc(-1 * var(--bar)); }
 @media (min-width: 901px) { .panel-body > .form-scroll:not(.qr-form) { scrollbar-gutter: stable; margin-right: calc(-1 * var(--bar)); } }
 .dg-results, .qt-map { overflow-x: hidden; } .dg-results > *, .qt-map > * { margin-right: calc(-1 * var(--eat, 0px)); }
+/* Both columns of numbers are equal and the texts share the rest in halves, so the line between them stands in the middle of the window. */
+@media (min-width: 641px) { #tab-diff .diff-table { table-layout: fixed; } #tab-diff .diff-num { width: calc(max(2, var(--digits)) * 1ch + 17px); } #tab-diff :is(.diff-gutter, .diff-code) { width: auto; } } @media (max-width: 640px) { .diff-table > colgroup { display: none; } }
 #tab-diff .diff-pane > .diff-table { width: calc(100% + var(--eat, 0px)); max-width: none; } #tab-diff .diff-pane { overflow-x: hidden; } #tab-diff .diff-code.r { padding-right: 16px; }
 @media (max-width: 720px) {
   .app-main > .content { padding-right: max(0px, calc(8px - var(--bar))); }
@@ -2770,13 +2776,23 @@ html[data-via="key"] .cs-option.cs-active:focus { background: var(--surface3); }
 #app-content .qr-logos.is-drag [data-action="QR.pickLogoFile"] { background: var(--accent); color: var(--accent-text); }
 
 /* ===== A button that has nothing to do yet stands at its place from the start, pale; the header says what it waits for (WHY) ===== */
-#app-content :is(.qt-cap, .diff-toolbar) :is(button, a):is(:disabled, [aria-disabled="true"]):not(.qt-sheet *), .qr-save:has(.qr-export[aria-disabled="true"]) > summary, :is(.is-bad, .is-waiting) > .qt-cap :is(.copy-btn, #dg-download, #dg-generate, .qr-save > summary), .diff-result:is(.is-bad, .is-waiting) .diff-toolbar .copy-btn,
-#tab-diff:has(.diff-identical) .diff-toolbar .copy-btn, #tab-qr .qr-dec-only:has(#qr-result[hidden]) .qr-read { opacity: .38 !important; pointer-events: none; }
-#app-content .qt-cap :is(.btn-primary, .btn-secondary, .copy-btn, .qt-icon), .diff-toolbar :is(.copy-btn, .qt-icon) { transition: opacity 160ms ease, color 160ms ease, background-color 160ms ease, transform 160ms ease; }
+#app-content :is(.qt-cap, .diff-toolbar) :is(button, a):is(:disabled, [aria-disabled="true"]):not(.qt-sheet *), .qr-save:has(.qr-export[aria-disabled="true"]) > summary, :is(.is-bad, .is-waiting) > .qt-cap :is(.copy-btn, #dg-download, #dg-generate, .qr-save > summary), .diff-result:is(.is-bad, .is-waiting) .diff-toolbar :is(.copy-btn, .qt-full.qt-icon),
+#tab-diff:has(.diff-identical) .diff-toolbar :is(.copy-btn, .qt-full.qt-icon), #tab-qr .qr-dec-only:has(#qr-result[hidden]) .qr-read { opacity: .38 !important; pointer-events: none; }
+#app-content .qt-cap :is(.btn-primary, .btn-secondary, .copy-btn, .qt-icon), .diff-toolbar :is(.copy-btn, .qt-icon, .qt-full) { transition: opacity 160ms ease, color 160ms ease, background-color 160ms ease, transform 160ms ease; }
 .qt-fine { display: inline-flex; align-items: center; gap: 6px; font: 500 14px/20px var(--sans); color: var(--ok-text); white-space: nowrap; } .qt-fine[hidden], .qt-slim { display: none; } .is-bad .qt-fine, .is-waiting .qt-fine { visibility: hidden; }
 @media (max-width: 720px) {
   #tab-diff:not(.show-result) .diff-result:not(.is-bad) { flex: none; min-height: 0; }
 }
+/* ===== The comparison over the whole window ===== */
+#tab-diff.is-full .diff-result.diff-result { position: fixed; inset: 0; z-index: 42; min-height: 0; margin: 0; padding: max(4px, env(safe-area-inset-top, 0px)) max(4px, env(safe-area-inset-right, 0px)) max(4px, env(safe-area-inset-bottom, 0px)) max(4px, env(safe-area-inset-left, 0px)); border: 0; border-radius: 0; }
+#app-content .diff-toolbar > .qt-full:not(.qt-icon) { background: color-mix(in srgb, var(--text) 6%, transparent); width: auto; height: var(--ib); min-height: 0; padding: 0 16px; margin-left: 0; } .qt-full:not(.qt-icon) > svg { display: none; }
+@media (max-width: 720px) {
+  #app-content .diff-toolbar > .qt-full:not(.qt-icon) { width: var(--ib); padding: 0; justify-content: center; } .qt-full:not(.qt-icon) > svg { display: block; } .qt-full > span { display: none; }
+  /* a notice never lies over a list that opened at the bottom; it is there again when the list closes */
+  body:has(:is(.qt-pop[open], .custom-select.open, .qt-cal:not([hidden]), .qt-color:not([hidden]))) #snackbar { opacity: 0; pointer-events: none; }
+}
+/* four icons and the numbers fill the header of a small phone, so the name gives way */
+@media (max-width: 420px) { #tab-diff.show-result:not(:has(.diff-identical)) .diff-result:not(.is-bad) .diff-toolbar > .qt-name { display: none; } }
 
 /* A narrow window: the source and the answer stand one under another and share the height instead of leaving the bottom empty. */
 @media (min-width: 721px) and (max-width: 900px) {
@@ -2830,7 +2846,7 @@ html[data-via="key"] .cs-option.cs-active:focus { background: var(--surface3); }
             </nav>
             <!-- Display version, independent of the saved-state schema version. -->
             <div class="sidebar-footer">
-                <span class="sidebar-version">v5.2</span>
+                <span class="sidebar-version">v5.3</span>
                 <button type="button" class="sidebar-link" id="data-export" data-action="DataFile.exportData" data-tip="Сохранить все поля, настройки и свои QR-логотипы в файл">Экспорт</button>
                 <button type="button" class="sidebar-link" id="data-import" data-action="DataFile.importData" data-tip="Загрузить файл экспорта: поля и настройки заменятся, QR-логотипы добавятся к вашим">Импорт</button>
                 <input type="file" id="data-import-file" accept=".json,application/json" hidden>
@@ -8611,7 +8627,7 @@ html[data-via="key"] .cs-option.cs-active:focus { background: var(--surface3); }
             const head = (note ? '<div class="diff-note">' + escHtml(note) + '</div>' : '')
                 + (adds === 0 && dels === 0 ? '<div class="diff-identical">' + (jsonChk.checked || ciChk.checked || iwChk.checked ? '✓ Различий с учётом настроек нет' : '✓ Тексты идентичны') + '</div>' : '');
             const made = document.createElement('template');
-            made.innerHTML = head + '<table class="diff-table"><tbody>' + rows.join('') + '</tbody></table>';
+            made.innerHTML = head + '<table class="diff-table" style="--digits:' + String(Math.max(lnA, lnB)).length + '"><colgroup><col class="diff-num"><col><col class="diff-num"><col></colgroup><tbody>' + rows.join('') + '</tbody></table>';
             keepSame(paneEl, made.content);
             // Statusbar metric (D-08 parity with other tabs).
             const sl = document.getElementById('status-left');
@@ -16643,6 +16659,8 @@ const MENU = [
   const ICON = {
     info: svg('<circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 8h.01"/>'),
     opts: svg('<path d="M4 8h16M4 16h16"/><circle class="qt-knob" cx="16" cy="8" r="2.6" fill="currentColor" stroke="none"/><circle class="qt-knob" cx="8" cy="16" r="2.6" fill="currentColor" stroke="none"/>'),
+    wide: svg('<path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"/>'),
+    back: svg('<path d="M4 14h6v6M20 10h-6V4M14 10l7-7M3 21l7-7"/>'),
     swap: svg('<path d="M7 4L3 8l4 4M3 8h14M17 12l4 4-4 4M21 16H7"/>'),
     trash: svg('<path d="M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13M10 11v5M14 11v5"/>', 18),
     paste: svg('<rect x="8" y="2" width="8" height="4" rx="1"/><path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2M12 10v7M9 14.5l3 3 3-3"/>'),
@@ -16777,7 +16795,29 @@ const MENU = [
     $('#b64-image-meta').before($('#b64-image-error')); shelve(r, '.buttons', '#b64-image-state', '#b64-image-format-title', '.tool-note', '.b64-image-actions > .btn-secondary[data-action="Base64.pickImage"]'); }
   { const r = T('diff'), ed = $('.diff-edit', r), [a, b] = panels(ed), swap = A(ed, 'Compare.swap'); swap.className = 'qt-icon'; swap.innerHTML = ICON.swap; swap.dataset.tip = 'Поменять местами'; swap.setAttribute('aria-label', 'Поменять местами');
     cap(a, 'Было', null, wipe('cmp-a'), paste('cmp-a')); cap(b, 'Стало', null, wipe('cmp-b'), paste('cmp-b'));
-    $('.diff-toolbar', r).prepend(el('span', 'qt-name', 'Отличия')); A(r, 'Compare.copyDiff').before(waits(swap, () => has('#cmp-a') || has('#cmp-b')), options($$('.diff-options .btn-check', ed))); shelve(r, '.diff-options', '.diff-edit > .buttons', '[data-action="Compare.edit"]'); }
+    $('.diff-toolbar', r).prepend(el('span', 'qt-name', 'Отличия')); A(r, 'Compare.copyDiff').before(waits(swap, () => has('#cmp-a') || has('#cmp-b')), options($$('.diff-options .btn-check', ed))); shelve(r, '.diff-options', '.diff-edit > .buttons', '[data-action="Compare.edit"]');
+    // The comparison over the whole window. The button in its corner brings it back, and so do Esc and «Back» of the browser.
+    const area = $('#app-content'), root = document.documentElement, on = () => r.classList.contains('is-full'), wide = waits(iconic(el('button'), ICON.wide, 'На весь экран'), () => r.classList.contains('show-result')), pane = $('#cmp-pane'); let from = [0, 0];
+    wide.type = 'button'; wide.classList.add('qt-full', 'qt-wait'); $('.diff-toolbar', r).append(wide);
+    const change = open => {
+      if (open === on()) return;
+      const whole = pane.scrollHeight <= pane.clientHeight; if (open) from = [area.scrollTop, pane.scrollTop];
+      r.classList.toggle('is-full', open); [$('.qt-head'), $('.qt-bar'), ed].forEach(n => { n.inert = open; }); if (!open) { area.scrollTop = from[0]; if (whole) pane.scrollTop = from[1]; }
+      if (open) { wide.className = 'btn-secondary qt-full'; wide.innerHTML = ICON.back + '<span>Свернуть</span>'; wide.dataset.tip = 'Или клавиша Esc'; wide.setAttribute('aria-label', 'Свернуть'); }
+      else { iconic(wide, ICON.wide, 'На весь экран'); wide.classList.add('qt-full', 'qt-wait'); refresh(); }
+    };
+    const widen = (open, moving) => {
+      $$('.qt-pop[open]', r).forEach(d => { d.open = false; }); UI.hideTip();
+      // The address moves together with the page: earlier, «Back» would fold the comparison before its picture is taken.
+      const turn = () => { if (open === on()) return; change(open); try { if (open) history.pushState({ wide: true }, ''); else if (history.state?.wide) history.back(); } catch (e) { console.debug('No address change here', e); } };
+      if (moving && !QtCalm.matches && root.dataset.via !== 'key') QtMotion.melt(turn, null, 'is-widening'); else turn();
+    };
+    wide.addEventListener('click', () => widen(!on(), true));
+    window.addEventListener('popstate', () => { if (!history.state?.wide) { UI.hideTip(); change(false); } });
+    document.addEventListener('app:tabchange', () => change(false));
+    // Esc first closes what is open over the comparison; the search needs the menu, so it comes back too.
+    document.addEventListener('keydown', e => { if (on() && (e.key === 'Escape' && !$('.qt-pop[open]', r) || (e.ctrlKey || e.metaKey) && e.code === 'KeyK')) widen(false); }, true);
+    if (history.state?.wide) history.replaceState(null, ''); }
   { const r = T('qr'), [a, b, c, d] = panels(r), copy = A(b, 'QR.copyImage'), png = A(b, 'QR.downloadPng'), vec = A(b, 'QR.downloadSvg'), cam = $('#qr-camera-btn');
     [[png, 'PNG'], [vec, 'SVG']].forEach(([x, n]) => { x.className = 'btn-secondary qr-export'; x.innerHTML = n; delete x.dataset.tip; });
     const save = more('', [png, vec]); save.classList.add('qr-save'); iconic($('summary', save), ICON.save, 'Скачать');
@@ -16901,11 +16941,11 @@ const MENU = [
   new MutationObserver(list => list.forEach(({ target: d }) => { if (!d.open) return; if (d.matches('.qt-pop')) place(d, true); else if (d.matches('.rx-help')) helpRoom(d); })).observe($('#app-content'), { subtree: true, attributes: true, attributeFilter: ['open'] });
   const follow = e => {
     if (e.target instanceof Element && e.target.closest('.qt-sheet, .cs-dropdown')) return;
-    $$('.qt-pop[open]').forEach(d => { if (narrow.matches) { place(d); return; } const b = $('summary', d).getBoundingClientRect(), box = $('#app-content').getBoundingClientRect(); if (!b.width || b.bottom < box.top || b.top > innerHeight) d.open = false; else place(d); }); if (e.type === 'resize') $$('.rx-help[open]').forEach(helpRoom);
+    $$('.qt-pop[open]').forEach(d => { if (narrow.matches) { place(d); return; } const b = $('summary', d).getBoundingClientRect(), box = (d.closest('.is-full') || $('#app-content')).getBoundingClientRect(); if (!b.width || b.bottom < box.top || b.top > innerHeight) d.open = false; else place(d); }); if (e.type === 'resize') $$('.rx-help[open]').forEach(helpRoom);
   };
   window.addEventListener('scroll', follow, true); window.addEventListener('resize', follow);
   // An answer that comes later than the keystroke changes the buttons too.
-  { const watch = new MutationObserver(refresh); ['#dg-results', '#v-result', '#tx-text-result'].forEach(s => watch.observe($(s), { childList: true })); ['#qr-src-canvas', '#b64-preview'].forEach(s => watch.observe($(s), { attributes: true, attributeFilter: ['hidden'] })); }
+  { const watch = new MutationObserver(refresh); ['#dg-results', '#v-result', '#tx-text-result', '#cmp-pane'].forEach(s => watch.observe($(s), { childList: true })); ['#qr-src-canvas', '#b64-preview'].forEach(s => watch.observe($(s), { attributes: true, attributeFilter: ['hidden'] })); }
   // A scroll bar never moves what it scrolls. Where there is a margin, the bar stands in it (--bar, polish.css).
   // A list that fills its whole panel keeps the width of its rows, and the bar lies over their empty right edge (--eat).
   { const probe = el('div'); probe.style.cssText = 'position:fixed;visibility:hidden;width:60px;height:60px;overflow-y:auto;scrollbar-gutter:stable'; document.body.append(probe); document.documentElement.style.setProperty('--bar', probe.offsetWidth - probe.clientWidth + 'px'); probe.remove();
@@ -17608,15 +17648,15 @@ const MENU = [
   // With a menu, a list or a pop-up open over the page it changes at once too: the thing that leaves has its own motion.
   const TABS = '.qt-head [data-cat], .qt-tools [data-tool], .qr-seg-btn, .qr-types .qr-chip', OVER = '.qt-map:not([hidden]), .qt-more[open], .qt-pop[open], .rx-help[open], .custom-select.open, .qt-cal:not([hidden]), .qt-color:not([hidden])';
   let melting = null, covered = false, waiting = 0;
-  function melt(change, pressed) {
+  function melt(change, pressed, kind = 'is-switching') {
     const root = document.documentElement, held = pressed && pressed.closest('.qr-seg, .qr-types');
     if (!document.startViewTransition || (calm.matches && !calm.system)) { change(); return; }
     // A switch scrolled half out of its panel or of the page would come out over the edge, so it melts with the rest.
     const inside = box => { if (!box) return true; const a = held.getBoundingClientRect(), b = box.getBoundingClientRect(); return a.top >= b.top && a.bottom <= b.bottom; };
     $$('.is-held').forEach(n => n.classList.remove('is-held')); if (held && inside(held.closest('.panel-body')) && inside($('#app-content'))) held.classList.add('is-held');
-    root.classList.add('is-switching'); root.classList.toggle('is-regrouped', !!pressed && !pressed.closest('.qt-tools, #app-content'));
+    root.classList.remove('is-switching', 'is-widening'); root.classList.add(kind); root.classList.toggle('is-regrouped', !!pressed && !pressed.closest('.qt-tools, #app-content'));
     waiting++; const now = melting = document.startViewTransition(() => { waiting--; change(); });
-    const over = () => { if (melting !== now) return; melting = null; root.classList.remove('is-switching', 'is-regrouped'); $$('.is-held').forEach(n => n.classList.remove('is-held')); };
+    const over = () => { if (melting !== now) return; melting = null; root.classList.remove('is-switching', 'is-widening', 'is-regrouped'); $$('.is-held').forEach(n => n.classList.remove('is-held')); };
     now.ready.catch(e => console.debug('The tab changed in one step', e)); now.finished.then(over, over);
   }
   // The press is held back until the old picture is taken, then it goes on to the tab as it was. While an earlier press
@@ -17631,7 +17671,7 @@ const MENU = [
   // passed on; a tab only if nothing has been pressed since, or the older press would win. While the picture is being taken
   // the whole page takes no presses either, so one let go at that moment is judged by where it began.
   let ended = null, turn = 0, began = null;
-  window.addEventListener('pointerdown', e => { covered = !!$(OVER); ended = null; began = e.target.closest?.(TABS); if (!melting || !e.target.contains?.($('#app-content'))) return; ended = melting.finished; melting.skipTransition(); }, true);
+  window.addEventListener('pointerdown', e => { covered = !!$(OVER); ended = null; began = e.target.closest?.(TABS); if (!melting || !(e.target.contains?.($('#app-content')) || document.documentElement.matches('.is-widening'))) return; ended = melting.finished; melting.skipTransition(); }, true);
   window.addEventListener('click', e => {
     if (!e.isTrusted || !e.detail) return;
     const mine = ++turn;
