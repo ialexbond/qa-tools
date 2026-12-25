@@ -2794,7 +2794,8 @@ html[data-via="key"] .cs-option.cs-active:focus { background: var(--surface3); }
 @media (max-width: 359px) { .qt-acts:has(#qr-camera-btn[aria-pressed="true"]) [data-action="QR.pasteImage"] { display: none; } }
 /* ===== The menu as one column at the left: it is as tall as the window, the logo stands on it, the header beside it names the open tool ===== */
 .qt-list, .qt-title { display: none; }
-[data-column] body { padding-left: 240px; } [data-column] :is(.qt-cats, .qt-bar) { display: none; }
+/* the working area begins where the column ends: it has a background of its own, and while it melts it is drawn over everything it touches */
+[data-column] body { padding-left: 244px; } [data-column] .app-main > .content { padding-left: 12px; } [data-column] .qt-head { margin-left: 12px; } [data-column] :is(.qt-cats, .qt-bar) { display: none; }
 [data-column] .qt-list { position: fixed; z-index: 30; left: 16px; top: 12px; bottom: 16px; width: 228px; display: flex; padding: 58px 0 8px; background: var(--surface); border: 1px solid var(--border); border-radius: 20px; }
 .qt-roll { flex: 1; min-width: 0; overflow: hidden auto; overscroll-behavior: contain; scroll-padding: 32px 0; scrollbar-width: none; -webkit-mask-image: linear-gradient(transparent, #000 var(--ft, 0px), #000 calc(100% - var(--fb, 0px)), transparent); mask-image: linear-gradient(transparent, #000 var(--ft, 0px), #000 calc(100% - var(--fb, 0px)), transparent); } .qt-roll::-webkit-scrollbar { display: none; }
 /* a section and its tools never read as one list: the name is bright and stands further left, the tools are lighter and stand under it.
@@ -2813,10 +2814,11 @@ html[data-via="key"] .cs-option.cs-active:focus { background: var(--surface3); }
 .is-reseating::view-transition-old(root) { animation: qt-gone 200ms cubic-bezier(.4, 0, .2, 1) both; mix-blend-mode: plus-lighter; } .is-reseating::view-transition-new(root) { animation: qt-come 200ms cubic-bezier(.4, 0, .2, 1) both; mix-blend-mode: plus-lighter; }
 
 /* ===== Once after the update: which menu to keep, and where it is changed later ===== */
-.qt-wall { margin: auto; padding: 24px; border: 1px solid var(--border); border-radius: 28px; background: var(--pop); box-shadow: var(--float); outline: none; } .qt-wall[open] { display: flex; gap: 12px; } .qt-wall::backdrop { background: rgba(0,0,0,.5); }
-:is(.qt-wall, .qt-point) > button { height: 40px; min-height: 0; padding: 0 16px; border: 0; border-radius: 999px; font: 500 14px/20px var(--sans); white-space: nowrap; cursor: pointer; transition: background-color 160ms ease; } .qt-wall > button { height: 48px; padding: 0 24px; font-size: 16px; }
-:is(.qt-wall, .qt-point) > .btn-secondary { background: color-mix(in srgb, var(--text) 8%, transparent); color: var(--text); } :is(.qt-wall, .qt-point) > .btn-secondary:is(:hover, :focus-visible) { background: color-mix(in srgb, var(--text) 14%, transparent); }
-.qt-wall > .btn-primary { background: var(--accent); color: var(--accent-text); } .qt-wall > .btn-primary:is(:hover, :focus-visible) { background: var(--text-dim); }
+.qt-wall { margin: auto; padding: 16px; border: 1px solid var(--border); border-radius: 40px; background: var(--pop); box-shadow: var(--float); outline: none; } .qt-wall[open] { display: flex; flex-direction: column; gap: 16px; } .qt-wall::backdrop { background: rgba(0,0,0,.5); }
+:is(.qt-wall, .qt-point) > button { height: 40px; min-height: 0; padding: 0 16px; border: 0; border-radius: 999px; font: 500 14px/20px var(--sans); white-space: nowrap; cursor: pointer; transition: background-color 160ms ease; } .qt-wall > button { display: block; height: 48px; padding: 0 24px; font-size: 16px; text-align: center; }
+:is(.qt-wall, .qt-point) > .btn-secondary { background: color-mix(in srgb, var(--text) 8%, transparent); color: var(--text); } .qt-wall > .btn-secondary { background: none; } .qt-wall > .btn-secondary:is(:hover, :focus-visible) { background: color-mix(in srgb, var(--text) 8%, transparent); } .qt-point > .btn-secondary:is(:hover, :focus-visible) { background: color-mix(in srgb, var(--text) 14%, transparent); }
+/* the main answer looks the same under the mouse; only the keyboard gets a ring, to see where it is */
+.qt-wall > .btn-primary { background: var(--accent); color: var(--accent-text); } .qt-wall > .btn-primary:hover:not(:active) { opacity: 1; } .using-keyboard .qt-wall > .btn-primary:focus-visible { background: var(--accent); box-shadow: inset 0 0 0 2px var(--accent), inset 0 0 0 4px var(--accent-text); }
 .qt-point { position: absolute; z-index: 40; right: 9px; top: 68px; display: flex; align-items: center; gap: 16px; padding: 12px 12px 12px 20px; border: 1px solid var(--border); border-radius: 20px; background: var(--pop); box-shadow: var(--float); } .qt-point[hidden] { display: none; }
 .qt-point > p { margin: 0; font: 500 14px/20px var(--sans); color: var(--text); white-space: nowrap; }
 /* the corner looks at the middle of «…», and the button itself is lit while the hint is there */
@@ -2890,7 +2892,7 @@ html[data-via="key"] .cs-option.cs-active:focus { background: var(--surface3); }
             </nav>
             <!-- Display version, independent of the saved-state schema version. -->
             <div class="sidebar-footer">
-                <span class="sidebar-version">v5.4</span>
+                <span class="sidebar-version">v5.4.1</span>
                 <button type="button" class="sidebar-link" id="data-export" data-action="DataFile.exportData" data-tip="Сохранить все поля, настройки и свои QR-логотипы в файл">Экспорт</button>
                 <button type="button" class="sidebar-link" id="data-import" data-action="DataFile.importData" data-tip="Загрузить файл экспорта: поля и настройки заменятся, QR-логотипы добавятся к вашим">Импорт</button>
                 <input type="file" id="data-import-file" accept=".json,application/json" hidden>
@@ -16658,7 +16660,7 @@ const MENU = [
     catch (e) { console.debug('No storage, no question', e); return false; }
   };
   const ask = () => {
-    const box = el('dialog', 'qt-wall', '<button type="button" class="btn-secondary">Верни стену</button><button type="button" class="btn-primary">Я люблю всё, что ты делаешь</button>'), [back, love] = $$('button', box);
+    const box = el('dialog', 'qt-wall', '<button type="button" class="btn-primary">Я люблю всё, что ты делаешь</button><button type="button" class="btn-secondary">Верни стену</button>'), [love, back] = $$('button', box);
     box.setAttribute('aria-label', 'Какое меню оставить'); box.tabIndex = -1; document.body.append(box); box.showModal(); box.focus();
     // The page behind the window does not hear the keys: the search would open under it.
     box.addEventListener('keydown', e => e.stopPropagation()); love.addEventListener('click', () => box.close()); back.addEventListener('click', () => turnColumn(true, () => box.close()));
