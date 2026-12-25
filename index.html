@@ -2492,6 +2492,7 @@ label[for="ps-response"] { display: none !important; }
 }
 /* A row that does not fit goes on to the side and fades out there. */
 #app-content :is(#qr-types, #dg-types) { flex-wrap: nowrap; overflow: auto hidden; overscroll-behavior-x: contain; scrollbar-width: none; scroll-padding-inline: 40px; -webkit-mask-image: linear-gradient(90deg, transparent, #000 var(--fl, 0px), #000 calc(100% - var(--fr, 0px)), transparent); mask-image: linear-gradient(90deg, transparent, #000 var(--fl, 0px), #000 calc(100% - var(--fr, 0px)), transparent); }
+#app-content .qr-seg.is-long { overscroll-behavior-x: contain; scroll-padding-inline: 40px; -webkit-mask-image: linear-gradient(90deg, transparent, #000 var(--fl, 0px), #000 calc(100% - var(--fr, 0px)), transparent); mask-image: linear-gradient(90deg, transparent, #000 var(--fl, 0px), #000 calc(100% - var(--fr, 0px)), transparent); }
 #app-content :is(#qr-types, #dg-types)::-webkit-scrollbar, .qt-tools::-webkit-scrollbar { display: none; } #app-content #qr-types .qr-chip { flex: none; }
 .is-pulled { cursor: grabbing; } .is-pulled * { pointer-events: none; }
 @media (max-width: 720px) { #app-content .qt-acts { gap: 8px; } }
@@ -2783,6 +2784,13 @@ html[data-via="key"] .cs-option.cs-active:focus { background: var(--surface3); }
 @media (max-width: 720px) {
   #tab-diff:not(.show-result) .diff-result:not(.is-bad) { flex: none; min-height: 0; }
 }
+.qt-icon > span { display: none; }
+/* the main button of a QR picture keeps its size when «Копировать» becomes the main one */
+#app-content .qt-acts > :is(#qr-camera-btn, [data-action="QR.pasteImage"]):not(.qt-icon) { gap: 6px; border-width: 1px; padding: 0 20px; font-weight: 600; }
+@media (min-width: 721px) { .qt-acts > [data-action="QR.pasteImage"].btn-secondary { margin-left: 4px; } }
+/* the camera on a phone is round, like every main button there; while it runs it says how to stop it */
+@media (max-width: 720px) { #app-content .qt-acts > #qr-camera-btn:not(.qt-icon) { padding: 0 14px; } #app-content .qt-acts > #qr-camera-btn:not(.qt-icon)[aria-pressed="false"] { width: var(--ib); padding: 0; justify-content: center; } #qr-camera-btn > span { display: none; } #qr-camera-btn[aria-pressed="true"]::after { content: 'Стоп'; } }
+@media (max-width: 359px) { .qt-acts:has(#qr-camera-btn[aria-pressed="true"]) [data-action="QR.pasteImage"] { display: none; } }
 /* ===== The comparison over the whole window ===== */
 #tab-diff.is-full .diff-result.diff-result { position: fixed; inset: 0; z-index: 42; min-height: 0; margin: 0; padding: max(4px, env(safe-area-inset-top, 0px)) max(4px, env(safe-area-inset-right, 0px)) max(4px, env(safe-area-inset-bottom, 0px)) max(4px, env(safe-area-inset-left, 0px)); border: 0; border-radius: 0; }
 #app-content .diff-toolbar > .qt-full:not(.qt-icon) { background: color-mix(in srgb, var(--text) 6%, transparent); width: auto; height: var(--ib); min-height: 0; padding: 0 16px; margin-left: 0; } .qt-full:not(.qt-icon) > svg { display: none; }
@@ -2846,7 +2854,7 @@ html[data-via="key"] .cs-option.cs-active:focus { background: var(--surface3); }
             </nav>
             <!-- Display version, independent of the saved-state schema version. -->
             <div class="sidebar-footer">
-                <span class="sidebar-version">v5.3</span>
+                <span class="sidebar-version">v5.3.1</span>
                 <button type="button" class="sidebar-link" id="data-export" data-action="DataFile.exportData" data-tip="Сохранить все поля, настройки и свои QR-логотипы в файл">Экспорт</button>
                 <button type="button" class="sidebar-link" id="data-import" data-action="DataFile.importData" data-tip="Загрузить файл экспорта: поля и настройки заменятся, QR-логотипы добавятся к вашим">Импорт</button>
                 <input type="file" id="data-import-file" accept=".json,application/json" hidden>
@@ -13903,7 +13911,7 @@ html[data-via="key"] .cs-option.cs-active:focus { background: var(--surface3); }
                 b.dataset.action = 'QR.setType';
                 b.dataset.type = t.id;
                 b.setAttribute('aria-pressed', t.id === type ? 'true' : 'false');
-                b.textContent = t.label;
+                b.textContent = t.label; b.dataset.tip = t.hint;
                 typesEl.append(b);
             });
         }
@@ -16818,11 +16826,20 @@ const MENU = [
     // Esc first closes what is open over the comparison; the search needs the menu, so it comes back too.
     document.addEventListener('keydown', e => { if (on() && (e.key === 'Escape' && !$('.qt-pop[open]', r) || (e.ctrlKey || e.metaKey) && e.code === 'KeyK')) widen(false); }, true);
     if (history.state?.wide) history.replaceState(null, ''); }
-  { const r = T('qr'), [a, b, c, d] = panels(r), copy = A(b, 'QR.copyImage'), png = A(b, 'QR.downloadPng'), vec = A(b, 'QR.downloadSvg'), cam = $('#qr-camera-btn');
+  { const r = T('qr'), [a, b, c, d] = panels(r), copy = A(b, 'QR.copyImage'), png = A(b, 'QR.downloadPng'), vec = A(b, 'QR.downloadSvg'), cam = $('#qr-camera-btn'), give = A(c, 'QR.pasteImage');
     [[png, 'PNG'], [vec, 'SVG']].forEach(([x, n]) => { x.className = 'btn-secondary qr-export'; x.innerHTML = n; delete x.dataset.tip; });
     const save = more('', [png, vec]); save.classList.add('qr-save'); iconic($('summary', save), ICON.save, 'Скачать');
     const only = () => $$('#qr-form :is(textarea, input:is([type="text"], [type="url"], [type="tel"], [type="email"]))'), put = paste(''); needs(put, () => { const f = $$('#qr-form .qr-field').length === 1 && only()[0]; put.dataset.paste = f ? f.id : ''; return !!f; });
-    cap(a, '', () => $('#qr-hint').textContent.replace(/\s*Вмещается.*$/, '') || 'Код обновляется сразу', put); cap(b, 'Результат', null, save, lead(copy)); cap(c, '', null, iconic(A(c, 'QR.pasteImage'), ICON.paste, 'Вставить'), cam); cap(d, 'Результат', null, lead(A(d, 'QR.copyDecoded'))); $('.copy-btn', d).classList.add('qr-read');
+    cap(a, '', null, put); cap(b, 'Результат', null, save, lead(copy)); cap(c, '', null, cam, give); cap(d, 'Результат', null, lead(A(d, 'QR.copyDecoded'))); $('.copy-btn', d).classList.add('qr-read');
+    // Where the picture comes from: a screenshot on a computer, the camera in the phone layout. That button stands last, has its word and is the main one
+    // until a code is read: then «Копировать» is. The other one is an icon.
+    give.innerHTML = ICON.paste + '<span>Вставить</span>'; $('svg', cam).setAttribute('width', 16); $('svg', cam).setAttribute('height', 16);
+    const phone = matchMedia('(max-width: 720px), (hover: none) and (pointer: coarse)'), answer = $('#qr-result'), source = () => {
+      const on = cam.getAttribute('aria-pressed') === 'true', last = phone.matches ? cam : give;
+      [[cam, on ? 'Остановить камеру' : 'Камера', on || cam === last], [give, 'Вставить', give === last]].forEach(([x, name, full]) => { x.className = !full ? 'qt-icon' : x === last && answer.hidden ? 'btn-primary' : 'btn-secondary'; x.setAttribute('aria-label', name); if (full) delete x.dataset.tip; else x.dataset.tip = name; });
+      if (last.nextSibling) last.parentElement.append(last);
+    };
+    phone.addEventListener('change', source); const step = new MutationObserver(source); step.observe(cam, { attributes: true, attributeFilter: ['aria-pressed'] }); step.observe(answer, { attributes: true, attributeFilter: ['hidden'] }); source();
     const tech = el('div', 'qr-options'); tech.append($('#qr-ecc-wrap'), $('#qr-size-wrap'), $('#qr-margin-wrap')); $('.qr-decor-content', r).append($('.qr-options', r), tech);
    
     shelve(r, '#qr-hint', '#qr-meta', '#qr-payload-block', '#qr-result-meta', '.qr-caption-head .qr-counter', '.buttons', '.qr-drop-formats', '#qr-result-actions'); $('.qr-drop-sub', r).textContent = 'перетащите или выберите файл'; $('#qr-placeholder').innerHTML = '<svg viewBox="0 0 21 21" aria-hidden="true"><path d="M0 0h7v7H0zM1 1v5h5V1zM2 2h3v3H2zM14 0h7v7h-7zM15 1v5h5V1zM16 2h3v3h-3zM0 14h7v7H0zM1 15v5h5v-5zM2 16h3v3H2zM9 1h2v2H9zM11 4h2v3h-2zM9 9h3v2H9zM1 9h3v2H1zM14 9h2v3h-2zM18 10h3v2h-3zM9 14h2v3H9zM13 14h3v2h-3zM18 15h2v2h-2zM12 18h3v3h-3zM17 19h4v2h-4z" fill-rule="evenodd"/></svg>'; }
@@ -17539,7 +17556,7 @@ const MENU = [
   const slide = row => {
     let goal = null, rest, grip = null;
     const room = () => row.scrollWidth - row.clientWidth;
-    const fade = () => { const l = row.scrollLeft, r = room() - l; row.style.setProperty('--fl', l > 4 ? '28px' : '0px'); row.style.setProperty('--fr', r > 4 ? '28px' : '0px'); };
+    const fade = () => { const l = row.scrollLeft, r = room() - l; row.style.setProperty('--fl', l > 4 ? '28px' : '0px'); row.style.setProperty('--fr', r > 4 ? '28px' : '0px'); row.classList.toggle('is-long', room() > 4); };
     const go = (left, now) => { goal = Math.max(0, Math.min(room(), left)); if (Math.abs(goal - row.scrollLeft) < 1) { goal = null; return; } row.scrollTo({ left: goal, behavior: now || QtCalm.matches ? 'auto' : 'smooth' }); };
     row.addEventListener('scroll', () => { fade(); clearTimeout(rest); rest = setTimeout(() => { goal = null; }, 150); }, { passive: true });
     row.addEventListener('wheel', e => {   // at the end of the row the wheel moves the page again
@@ -17558,7 +17575,7 @@ const MENU = [
   const bar = slide($('.qt-tools')); new MutationObserver(() => setTimeout(bar.fade, 30)).observe(document.body, { attributes: true, attributeFilter: ['data-tool'] }); setTimeout(bar.fade, 100);
   // The chosen kind is always seen whole, with a piece of its neighbour.
   const PEEK = 40;
-  ['#qr-types', '#dg-types'].forEach(s => { const kinds = $(s), kindRow = slide(kinds);
+  [$('#qr-types'), ...$$('#app-content .qr-seg')].forEach(kinds => { const kindRow = slide(kinds);
   const showKind = now => {
     const on = $('[aria-pressed="true"]', kinds); if (!on || kindRow.room() < 1) { kindRow.fade(); return; }
     const a = kinds.getBoundingClientRect(), b = on.getBoundingClientRect(), by = Math.min(0, b.left - PEEK - a.left) || Math.max(0, b.right + PEEK - a.right);
