@@ -2339,7 +2339,7 @@ body[data-tool="time"] .dg-row-label { font-size: 13px !important; line-height: 
   .copy-btn:hover .copy-icon rect[x="9"] { transform: translate(1.5px, 1.5px); }
   .qt-icon:hover .qt-knob:nth-of-type(1) { transform: translateX(-7px); } .qt-icon:hover .qt-knob:nth-of-type(2) { transform: translateX(7px); }
   .qt-brand:hover i g:nth-child(1) { transform: translateX(-2px); } .qt-brand:hover i g:nth-child(3) { transform: translateX(2px); } .qt-brand:hover i g:nth-child(2) { transform: rotate(90deg); }
-  #dg-download:hover .qt-arrow { transform: translateY(2px); }
+  :is(#dg-download, .qr-save > summary):hover .qt-arrow { transform: translateY(2px); }
   .qt-find:not(:focus-within):hover svg { transform: rotate(-14deg); }
   .theme-toggle:hover :is(.theme-icon-sun, .theme-icon-moon) { rotate: 22deg; }
   :is(.qr-drop, .b64-drop):hover svg { transform: translateY(-4px); }
@@ -2359,7 +2359,7 @@ body[data-tool="time"] .dg-row-label { font-size: 13px !important; line-height: 
   .qt-brand i g { transition: transform 240ms var(--flow); }
   .qt-brand > svg { transition: transform 240ms var(--flow), color 160ms ease; }
   .qt-menu-btn line { transition: transform 240ms var(--flow); transform-origin: 12px 12px; }
-  #dg-download .qt-arrow { transition: transform 240ms var(--flow); }
+  :is(#dg-download, .qr-save) .qt-arrow { transition: transform 240ms var(--flow); }
   .qt-find svg { transition: transform 200ms var(--flow); }
   .theme-toggle :is(.theme-icon-sun, .theme-icon-moon) { transition: opacity 160ms ease, transform 240ms var(--flow), rotate 200ms ease; }
   .qr-eye[aria-pressed="true"] .qr-eye-off path:last-child { animation: qt-draw 160ms var(--flow); }
@@ -2491,7 +2491,9 @@ label[for="ps-response"] { display: none !important; }
 #app-content :is(#qr-types, #dg-types)::-webkit-scrollbar, .qt-tools::-webkit-scrollbar { display: none; } #app-content #qr-types .qr-chip { flex: none; }
 .is-pulled { cursor: grabbing; } .is-pulled * { pointer-events: none; }
 @media (max-width: 720px) { #app-content .qt-acts { gap: 8px; } }
-@media (min-width: 721px) { .qt-acts > :is(.btn-primary, .qr-save):not(:first-child) { margin-left: 4px; } }
+@media (min-width: 721px) { .qt-acts > .btn-primary:not(:first-child) { margin-left: 4px; } .qr-save > .qt-sheet { width: 160px; } }
+/* an arrow turned over would say «upload» */
+.qr-save > summary.qt-icon > svg { transform: none; }
 #app-content :is(#cmp-pane, .blocks-scroll, .dg-results, .kb-output):is(:focus, :focus-visible) { outline: none !important; }
 .ps-options { gap: 16px; padding: 0; } .b64-image-actions:has(> #b64-image-download[aria-disabled="true"]) { display: none !important; }
 .form-scroll textarea:not(.tc-note) { field-sizing: content; height: auto !important; min-height: 76px !important; max-height: 260px !important; }
@@ -3417,7 +3419,7 @@ html[data-via="key"] .cs-option.cs-active:focus { background: var(--surface3); }
                 <div class="panel-label">
                     QR-код
                     <div class="panel-actions">
-                        <button class="copy-btn qr-export" data-action="QR.copyImage" data-tip="Копировать изображение" aria-label="Копировать изображение"><svg class="copy-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="M21 15l-5-5L5 21"/></svg><svg class="check-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg></button>
+                        <button class="copy-btn qr-export" data-action="QR.copyImage" data-tip="Копировать изображение" aria-label="Копировать изображение"><svg class="copy-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 01-2-2V4a2 2 0 012-2h9a2 2 0 012 2v1"/></svg><svg class="check-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg></button>
                         <button class="panel-icon-btn qr-export" data-action="QR.downloadPng" data-tip="Скачать PNG" aria-label="Скачать PNG"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12M7 10l5 5 5-5M5 21h14"/></svg></button>
                         <button class="panel-icon-btn qr-export" data-action="QR.downloadSvg" data-tip="Скачать SVG" aria-label="Скачать SVG"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19C5 11 13 5 19 5"/><rect x="2" y="17" width="5" height="5" rx="1"/><rect x="17" y="2" width="5" height="5" rx="1"/></svg></button>
                     </div>
@@ -16644,6 +16646,7 @@ const MENU = [
     swap: svg('<path d="M7 4L3 8l4 4M3 8h14M17 12l4 4-4 4M21 16H7"/>'),
     trash: svg('<path d="M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13M10 11v5M14 11v5"/>', 18),
     paste: svg('<rect x="8" y="2" width="8" height="4" rx="1"/><path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2M12 10v7M9 14.5l3 3 3-3"/>'),
+    save: svg('<path d="M5 21h14"/><g class="qt-arrow"><path d="M12 3v12M7 10l5 5 5-5"/></g>'),
     again: svg('<path d="M21 12a9 9 0 0 1-15.3 6.4L3 16M3 21v-5h5M3 12a9 9 0 0 1 15.3-6.4L21 8M21 3v5h-5"/>'),
     fine: svg('<circle cx="12" cy="12" r="9" pathLength="1"/><path d="M8 12.5l2.8 2.8L16.5 9.5" pathLength="1"/>', 18),
   };
@@ -16777,9 +16780,9 @@ const MENU = [
     $('.diff-toolbar', r).prepend(el('span', 'qt-name', 'Отличия')); A(r, 'Compare.copyDiff').before(waits(swap, () => has('#cmp-a') || has('#cmp-b')), options($$('.diff-options .btn-check', ed))); shelve(r, '.diff-options', '.diff-edit > .buttons', '[data-action="Compare.edit"]'); }
   { const r = T('qr'), [a, b, c, d] = panels(r), copy = A(b, 'QR.copyImage'), png = A(b, 'QR.downloadPng'), vec = A(b, 'QR.downloadSvg'), cam = $('#qr-camera-btn');
     [[png, 'PNG'], [vec, 'SVG']].forEach(([x, n]) => { x.className = 'btn-secondary qr-export'; x.innerHTML = n; delete x.dataset.tip; });
-    const save = more('Скачать', [png, vec]); save.classList.add('qr-save'); $('summary', save).className = 'btn-primary';
+    const save = more('', [png, vec]); save.classList.add('qr-save'); iconic($('summary', save), ICON.save, 'Скачать');
     const only = () => $$('#qr-form :is(textarea, input:is([type="text"], [type="url"], [type="tel"], [type="email"]))'), put = paste(''); needs(put, () => { const f = $$('#qr-form .qr-field').length === 1 && only()[0]; put.dataset.paste = f ? f.id : ''; return !!f; });
-    cap(a, '', () => $('#qr-hint').textContent.replace(/\s*Вмещается.*$/, '') || 'Код обновляется сразу', put); cap(b, 'Результат', null, copy, save); cap(c, '', null, iconic(A(c, 'QR.pasteImage'), ICON.paste, 'Вставить'), cam); cap(d, 'Результат', null, lead(A(d, 'QR.copyDecoded'))); $('.copy-btn', d).classList.add('qr-read');
+    cap(a, '', () => $('#qr-hint').textContent.replace(/\s*Вмещается.*$/, '') || 'Код обновляется сразу', put); cap(b, 'Результат', null, save, lead(copy)); cap(c, '', null, iconic(A(c, 'QR.pasteImage'), ICON.paste, 'Вставить'), cam); cap(d, 'Результат', null, lead(A(d, 'QR.copyDecoded'))); $('.copy-btn', d).classList.add('qr-read');
     const tech = el('div', 'qr-options'); tech.append($('#qr-ecc-wrap'), $('#qr-size-wrap'), $('#qr-margin-wrap')); $('.qr-decor-content', r).append($('.qr-options', r), tech);
    
     shelve(r, '#qr-hint', '#qr-meta', '#qr-payload-block', '#qr-result-meta', '.qr-caption-head .qr-counter', '.buttons', '.qr-drop-formats', '#qr-result-actions'); $('.qr-drop-sub', r).textContent = 'перетащите или выберите файл'; $('#qr-placeholder').innerHTML = '<svg viewBox="0 0 21 21" aria-hidden="true"><path d="M0 0h7v7H0zM1 1v5h5V1zM2 2h3v3H2zM14 0h7v7h-7zM15 1v5h5V1zM16 2h3v3h-3zM0 14h7v7H0zM1 15v5h5v-5zM2 16h3v3H2zM9 1h2v2H9zM11 4h2v3h-2zM9 9h3v2H9zM1 9h3v2H1zM14 9h2v3h-2zM18 10h3v2h-3zM9 14h2v3H9zM13 14h3v2h-3zM18 15h2v2h-2zM12 18h3v3h-3zM17 19h4v2h-4z" fill-rule="evenodd"/></svg>'; }
