@@ -2030,6 +2030,8 @@
   --text: #171717; --text-dim: #525252; --text-muted: #696969; --accent: #171717; --accent-text: #ffffff; --accent-soft: rgba(0,0,0,.05);
   --p1: #c2500f; --p2: #6d3be0; --p3: #15803d; --lift: 0 1px 2px rgba(0,0,0,.08), 0 0 0 1px rgba(0,0,0,.03); --rise: 0 0 3px rgba(0,0,0,.12); --float: 0 20px 48px rgba(0,0,0,.16);
 }
+/* whatever can be pressed shows the hand: browsers give it only to links, and an opener of a list (summary) is easily forgotten */
+:where(button, summary, a[href]):where(:not(:disabled, [aria-disabled="true"])) { cursor: pointer; }
 .sidebar, .sidebar-backdrop, .sidebar-toggle, .topbar, .statusbar { display: none !important; }
 .app-shell { flex: 1; min-height: 0; }
 body { background: var(--bg); }
@@ -2892,7 +2894,7 @@ html[data-via="key"] .cs-option.cs-active:focus { background: var(--surface3); }
             </nav>
             <!-- Display version, independent of the saved-state schema version. -->
             <div class="sidebar-footer">
-                <span class="sidebar-version">v5.4.1</span>
+                <span class="sidebar-version">v5.4.2</span>
                 <button type="button" class="sidebar-link" id="data-export" data-action="DataFile.exportData" data-tip="Сохранить все поля, настройки и свои QR-логотипы в файл">Экспорт</button>
                 <button type="button" class="sidebar-link" id="data-import" data-action="DataFile.importData" data-tip="Загрузить файл экспорта: поля и настройки заменятся, QR-логотипы добавятся к вашим">Импорт</button>
                 <input type="file" id="data-import-file" accept=".json,application/json" hidden>
